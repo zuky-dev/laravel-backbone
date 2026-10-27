@@ -1,0 +1,58 @@
+# Docker pre Laravel + Vite (Livewire) projekt.
+# Premenné (porty, cron, Xdebug, image) sa čítajú z .env projektu - viď .env.docker.example.
+# DB nie je kontajner: DB_HOST v .env ukazuje na externú DB
+# (host.docker.internal = MySQL bežiaci na tomto počítači, napr. XAMPP).
+
+services:
+  # Apache + PHP. Kód je bind mount, zmeny sú hneď živé.
+  app:
+    image: ${DOCKER_IMAGE:-tvojprofil/laravel-apache}:${PHP_VERSION:-8.4}
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      CRON_ENABLED: ${CRON_ENABLED:-false}
+      XDEBUG_MODE: ${XDEBUG_MODE:-debug,develop}
+    volumes:
+      - .:/var/www/html
+      - vendor:/var/www/html/vendor # vendor v named volume - bind mount z Windows je pomalý
+      - ./docker/apache/vhost.conf:/etc/apache2/sites-available/000-default.conf:ro
+      - ./docker/php/php.ini:/usr/local/etc/php/conf.d/zz-project.ini:ro
+      - ./docker/php/xdebug.ini:/usr/local/etc/php/conf.d/zz-project-xdebug.ini:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # DB na hoste aj Xdebug -> IDE na hoste
+    depends_on:
+      - mailpit
+
+  # Vite dev server (HMR). Port musí byť rovnaký vnútri aj vonku, lebo ho Vite
+  # zapisuje do public/hot a prehliadač sa naň pripája priamo.
+  vite:
+    image: node:${NODE_VERSION:-22}-alpine
+    restart: unless-stopped
+    init: true # SIGTERM sa dostane k Vite a ten pri zastavení zmaže public/hot
+    working_dir: /var/www/html
+    command: sh -c "npm install && exec npm run dev"
+    environment:
+      VITE_PORT: ${VITE_PORT:-5173}
+    ports:
+      - "${VITE_PORT:-5173}:${VITE_PORT:-5173}"
+    volumes:
+      - .:/var/www/html
+      - node_modules:/var/www/html/node_modules # Linuxové binárky (esbuild, rollup) oddelene od Windows
+      - vendor:/var/www/html/vendor:ro # rovnaký vendor ako app (Tailwind skenuje napr. views z vendor/livewire)
+
+  # Zachytáva všetky odoslané e-maily, UI na http://localhost:MAILPIT_PORT
+  # Laravel posiela na mailpit:1025 vnútri siete, SMTP port preto netreba vystavovať.
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    environment:
+      # prijme aj MAIL_USERNAME/MAIL_PASSWORD z .env (akékoľvek), bez TLS
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+    ports:
+      - "${MAILPIT_PORT:-8026}:8025"
+
+volumes:
+  vendor:
+  node_modules:
