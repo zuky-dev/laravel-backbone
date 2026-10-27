@@ -4,13 +4,13 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
-use Illuminate\Routing\Route;
-use App\Http\Middleware\Telescope\TelescopeReferenceUuid;
-use App\Http\Middleware\Telescope\TelescopeUserTrack;
-use App\Constants\Dashboard\NotificationConstants;
-use App\Http\Middleware\Authenticate;
+use App\Core\Http\Middleware\Telescope\TelescopeReferenceUuid;
+use App\Core\Http\Middleware\Telescope\TelescopeUserTrack;
+use App\Core\Constants\Dashboard\NotificationConstants;
+use App\Core\Http\Middleware\Authenticate;
+use App\Core\Core\Initializers\AppModuleRegistrar;
 
-return Application::configure(basePath: dirname(__DIR__))
+$appBuilder = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__ . '/../routes/web.php',
         api: __DIR__ . '/../routes/api.php',
@@ -32,6 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
         }
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->statefulApi();
         $middleware->append(TelescopeReferenceUuid::class);
 
         $middleware->group('api-admin', [
@@ -68,4 +69,12 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
     })
+    ->withSchedule(function (Schedule $schedule) {
+        (require base_path('routes/console.php'))($schedule);
+    });
+
+$moduleRegistrar = new AppModuleRegistrar();
+
+return $appBuilder
+    ->withCommands($moduleRegistrar->getPaths('Console/Commands'))
     ->create();

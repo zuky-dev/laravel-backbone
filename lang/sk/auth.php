@@ -1,6 +1,6 @@
 <?php
 
-use App\Constants\AuthConstants;
+use App\Core\Constants\AuthConstants;
 
 return [
     'rules' => [

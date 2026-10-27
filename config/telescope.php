@@ -1,6 +1,6 @@
 <?php
 
-use App\Constants\Database\DbConstants;
+use App\Core\Constants\Database\DbConstants;
 use Laravel\Telescope\Http\Middleware\Authorize;
 use Laravel\Telescope\Watchers;
 

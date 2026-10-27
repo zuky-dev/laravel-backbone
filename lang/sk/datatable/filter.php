@@ -1,6 +1,6 @@
 <?php
 
-use App\Constants\Model\FilterConstants;
+use App\Core\Constants\Model\FilterConstants;
 
 return [
     'title' => 'Filter',

@@ -1,0 +1,40 @@
+<?php
+
+namespace {{ namespace }};
+
+use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
+use App\Core\Http\Controllers\AbstractApiController;
+
+class {{ class }} extends AbstractApiController
+{
+    public function __construct()
+    {
+        //
+    }
+
+    public function index(Request $request): JsonResponse
+    {
+        //
+    }
+
+    public function store(Request $request): JsonResponse
+    {
+        //
+    }
+
+    public function show(string $id): JsonResponse
+    {
+        //
+    }
+
+    public function update(Request $request, string $id): JsonResponse
+    {
+        //
+    }
+
+    public function destroy(string $id): JsonResponse
+    {
+        //
+    }
+}

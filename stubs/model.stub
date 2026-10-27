@@ -1,0 +1,9 @@
+<?php
+
+namespace {{ namespace }};
+
+use App\{{ module }}\Models\AbstractBaseModel;
+
+class {{ class }} extends AbstractBaseModel
+{
+}

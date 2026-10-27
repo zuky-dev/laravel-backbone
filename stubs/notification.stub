@@ -1,0 +1,9 @@
+<?php
+
+namespace {{ namespace }};
+
+use App\Core\Notifications\AbstractNotification;
+
+class {{ class }} extends AbstractNotification
+{
+}

@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Constants\AuthConstants;
-use App\Models\User;
+use App\Core\Constants\AuthConstants;
+use App\Core\Models\User;
 use Illuminate\Database\Seeder;
 
 class UserSeeder extends Seeder

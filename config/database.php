@@ -1,6 +1,6 @@
 <?php
 
-use App\Constants\Database\DbConstants;
+use App\Core\Constants\Database\DbConstants;
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
