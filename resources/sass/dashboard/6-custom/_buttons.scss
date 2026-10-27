@@ -1,0 +1,9 @@
+.btn.btn-th{
+    --bs-btn-font-weight: bold;
+    --bs-btn-padding-x: 0.75rem;
+    --bs-btn-padding-y: 0.75rem;
+    --bs-btn-color: var(--bs-table-color-state, var(--bs-table-color-type, var(--bs-table-color)));
+    --bs-btn-border-width: 0;
+    --bs-btn-hover-bg: var(--bs-border-color);
+    --bs-btn-border-radius: var(--bs-border-radius) var(--bs-border-radius) 0 0;
+}

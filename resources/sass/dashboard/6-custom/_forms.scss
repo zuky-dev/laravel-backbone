@@ -1,0 +1,13 @@
+.form-label-as-float {
+    --bs-body-color-rgb: 73, 80, 87, 0.65;
+    font-size: 0.74375rem;
+    color: rgba(var(--bs-body-color-rgb));
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    border: 1px solid transparent;
+    transform-origin: 0 0;
+    margin: 0;
+}
