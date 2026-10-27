@@ -3,19 +3,35 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
+use App\Constants\Database\DbConstants;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends AbstractAuthenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    protected $connection = DbConstants::CONNECTION_MAIN;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'account',
+        'first_name',
+        'last_name',
+        'title_before',
+        'title_after',
+        'email',
+    ];
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var array<int, string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
 
     /**
      * Get the attributes that should be cast.
@@ -28,5 +44,22 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function getDisplayNameAttribute(): string
+    {
+        if (isset($this->firstName) || isset($this->lastName)) {
+            return trim(
+                sprintf(
+                    '%s %s %s %s',
+                    $this->getAttribute('titleBefore'),
+                    $this->getAttribute('firstName'),
+                    $this->getAttribute('lastName'),
+                    $this->getAttribute('titleAfter')
+                )
+            );
+        }
+
+        return $this->account;
     }
 }

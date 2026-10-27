@@ -1,5 +1,6 @@
 <?php
 
+use App\Constants\Database\DbConstants;
 use Laravel\Telescope\Http\Middleware\Authorize;
 use Laravel\Telescope\Watchers;
 
@@ -59,7 +60,7 @@ return [
 
     'storage' => [
         'database' => [
-            'connection' => env('DB_CONNECTION', 'mysql'),
+            'connection' => DbConstants::CONNECTION_LOGS,
             'chunk' => 1000,
         ],
     ],

@@ -1,0 +1,24 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Constants\AuthConstants;
+use App\Models\User;
+use Illuminate\Database\Seeder;
+
+class UserSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $superUser = User::create([
+            'name' => env('SUPERUSER_ACCOUNT', 'superuser'),
+            'email' => env('SUPERUSER_EMAIL', 'superuser@example.com'),
+            'password' => env('SUPERUSER_PASSWORD', 'password')
+        ]);
+
+        $superUser->assignRole(AuthConstants::CAN_SUPERADMIN);
+    }
+}
