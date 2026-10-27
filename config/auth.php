@@ -4,6 +4,11 @@ use App\Core\Models\User;
 
 return [
 
+    'operation' => [
+        'register' => env('AUTH_REGISTER', true),
+        'verifyRegister' => env('AUTH_VERIFY_REGISTER', false),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Defaults
