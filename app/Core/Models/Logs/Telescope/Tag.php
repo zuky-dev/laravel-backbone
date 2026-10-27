@@ -18,6 +18,4 @@ class Tag extends BaseModel
         'entry_uuid',
         'tag',
     ];
-
-    protected $dateFormat = 'd.m.Y H:i';
 }

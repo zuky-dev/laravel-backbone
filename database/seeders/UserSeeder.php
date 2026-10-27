@@ -14,7 +14,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         $superUser = User::create([
-            'name' => env('SUPERUSER_ACCOUNT', 'superuser'),
+            'account' => env('SUPERUSER_ACCOUNT', 'superuser'),
             'email' => env('SUPERUSER_EMAIL', 'superuser@example.com'),
             'password' => env('SUPERUSER_PASSWORD', 'password')
         ]);

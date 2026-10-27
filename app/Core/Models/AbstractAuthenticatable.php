@@ -17,6 +17,4 @@ abstract class AbstractAuthenticatable extends Authenticatable implements ModelI
     use HasApiTokens;
 
     protected $guarded = ['id'];
-
-    protected $dateFormat = 'd.m.Y H:i';
 }

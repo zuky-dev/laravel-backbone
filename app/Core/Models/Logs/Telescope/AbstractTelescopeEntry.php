@@ -37,8 +37,6 @@ abstract class AbstractTelescopeEntry extends BaseModel
         'tags',
     ];
 
-    protected $dateFormat = 'd.m.Y H:i';
-
     protected string $defaultSortDirection = SortConstants::TYPE_DESC;
     protected string $defaultSortColumn = 'created_at';
 
