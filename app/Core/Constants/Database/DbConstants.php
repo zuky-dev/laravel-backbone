@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Constants\Database;
+namespace App\Core\Constants\Database;
 
 final class DbConstants
 {

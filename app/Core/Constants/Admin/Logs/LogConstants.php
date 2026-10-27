@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Constants\Admin\Logs;
+namespace App\Core\Constants\Admin\Logs;
 
 final class LogConstants
 {

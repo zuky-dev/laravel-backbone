@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Constants\Admin;
+namespace App\Core\Constants\Admin;
 
 use App\Core\Http\Types\Nav\NavItem;
 use App\Core\Http\Types\Nav\NavLink;

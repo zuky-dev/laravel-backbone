@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Model\Casts;
+namespace App\Core\Services\Model\Casts;
 
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 

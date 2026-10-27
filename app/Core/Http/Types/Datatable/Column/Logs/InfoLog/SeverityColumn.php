@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Types\Datatable\Column\Logs\InfoLog;
+namespace App\Core\Http\Types\Datatable\Column\Logs\InfoLog;
 
 use App\Core\Models\AbstractModel;
 use App\Core\Models\AbstractAuthenticatable;

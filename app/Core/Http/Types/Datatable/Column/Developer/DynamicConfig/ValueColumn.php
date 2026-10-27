@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Types\Datatable\Column\Developer\DynamicConfig;
+namespace App\Core\Http\Types\Datatable\Column\Developer\DynamicConfig;
 
 use App\Core\Models\AbstractModel;
 use App\Core\Models\AbstractAuthenticatable;

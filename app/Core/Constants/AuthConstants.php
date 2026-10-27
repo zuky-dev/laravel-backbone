@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Constants;
+namespace App\Core\Constants;
 
 final class AuthConstants
 {

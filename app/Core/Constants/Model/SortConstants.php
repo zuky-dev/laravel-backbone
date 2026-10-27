@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Constants\Model;
+namespace App\Core\Constants\Model;
 
 final class SortConstants
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Middleware\Telescope;
+namespace App\Core\Http\Middleware\Telescope;
 
 use Str;
 use Closure;

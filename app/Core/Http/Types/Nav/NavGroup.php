@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Types\Nav;
+namespace App\Core\Http\Types\Nav;
 
 class NavGroup extends NavItem
 {
@@ -13,8 +13,7 @@ class NavGroup extends NavItem
         protected string $name,
         protected array $children = [],
         protected ?string $rule = null
-    ) {
-    }
+    ) {}
 
     /**
      * @param NavItem[] $children

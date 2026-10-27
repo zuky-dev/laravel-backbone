@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Facades\Git;
+namespace App\Core\Facades\Git;
 
 use App\Core\Services\Git\GitInfoService;
 use Illuminate\Support\Facades\Facade;

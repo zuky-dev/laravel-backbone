@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Routing;
+namespace App\Core\Routing;
 
 use Illuminate\Routing\ResourceRegistrar as BaseResourceRegistrar;
 use Illuminate\Routing\Route;
@@ -13,7 +13,15 @@ class ResourceRegistrar extends BaseResourceRegistrar
      * @var string[]
      */
     protected $resourceDefaults = [
-        'index', 'create', 'store', 'show', 'edit', 'update', 'destroy', 'indexTrashed', 'renew'
+        'index',
+        'create',
+        'store',
+        'show',
+        'edit',
+        'update',
+        'destroy',
+        'indexTrashed',
+        'renew'
     ];
 
     /**

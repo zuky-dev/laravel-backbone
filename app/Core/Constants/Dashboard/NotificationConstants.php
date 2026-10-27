@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Constants\Dashboard;
+namespace App\Core\Constants\Dashboard;
 
 final class NotificationConstants
 {

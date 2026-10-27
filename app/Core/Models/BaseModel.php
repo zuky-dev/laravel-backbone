@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Core\Models;
 
 use App\Core\Constants\Database\DbConstants;
 use Illuminate\Database\Eloquent\SoftDeletes;

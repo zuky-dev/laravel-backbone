@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Traits;
+namespace App\Core\Traits;
 
 use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;

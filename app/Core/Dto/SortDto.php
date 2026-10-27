@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Dto;
+namespace App\Core\Dto;
 
 use App\Core\Constants\Model\SortConstants;
 use App\Core\Dto\AbstractDto;

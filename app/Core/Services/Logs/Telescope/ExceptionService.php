@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Logs\Telescope;
+namespace App\Core\Services\Logs\Telescope;
 
 use App\Core\Services\BaseService;
 use App\Core\Models\Logs\Telescope\ExceptionLog;

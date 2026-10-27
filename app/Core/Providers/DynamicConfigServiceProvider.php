@@ -1,6 +1,6 @@
 <?php
 
-namespace zukyDev\DynamicConfig;
+namespace App\Core\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use App\Core\Services\Developer\DynamicConfigService;

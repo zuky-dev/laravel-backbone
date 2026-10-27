@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Logs\Telescope;
+namespace App\Core\Models\Logs\Telescope;
 
 use Arr;
 use App\Core\Traits\ModelTrait;

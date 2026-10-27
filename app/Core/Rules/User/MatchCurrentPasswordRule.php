@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Rules\User;
+namespace App\Core\Rules\User;
 
 use Auth;
 use App\Core\Models\User;

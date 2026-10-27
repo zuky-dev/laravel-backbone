@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Traits\Livewire;
+namespace App\Core\Traits\Livewire;
 
 use RateLimiter;
 use Carbon\Carbon;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Developer;
+namespace App\Core\Services\Developer;
 
 class EnvService
 {

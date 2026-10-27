@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Types\Nav;
+namespace App\Core\Http\Types\Nav;
 
 class NavLink extends NavItem
 {
@@ -12,8 +12,7 @@ class NavLink extends NavItem
         protected array $args = [],
         protected ?string $icon = null,
         protected ?string $rule = null
-    ) {
-    }
+    ) {}
 
     public static function make(
         string $name,

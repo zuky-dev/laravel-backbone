@@ -8,7 +8,8 @@ use App\Core\Http\Middleware\Telescope\TelescopeReferenceUuid;
 use App\Core\Http\Middleware\Telescope\TelescopeUserTrack;
 use App\Core\Constants\Dashboard\NotificationConstants;
 use App\Core\Http\Middleware\Authenticate;
-use App\Core\Core\Initializers\AppModuleRegistrar;
+use App\Core\Initializers\AppModuleRegistrar;
+use Illuminate\Console\Scheduling\Schedule;
 
 $appBuilder = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(

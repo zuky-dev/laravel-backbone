@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Git;
+namespace App\Core\Services\Git;
 
 use MarkWalet\GitState\Drivers\GitDriver;
 

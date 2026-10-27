@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Logs;
+namespace App\Core\Models\Logs;
 
 use App\Core\Constants\Database\DbConstants;
 use App\Core\Models\AbstractModel;

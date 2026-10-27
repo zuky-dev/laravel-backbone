@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Types\Datatable\Column;
+namespace App\Core\Http\Types\Datatable\Column;
 
 use App\Core\Models\AbstractAuthenticatable;
 use App\Core\Models\AbstractModel;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\Core\Services;
 
 use App\Core\Dto\SortDto;
 use App\Core\Dto\FilterDto;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Cjmellor;
+namespace App\Core\Services\Cjmellor;
 
 use Cjmellor\BrowserSessions\BrowserSessions as CjmellorBrowsersessions;
 use Illuminate\Support\Carbon;

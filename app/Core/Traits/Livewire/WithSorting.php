@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Traits\Livewire;
+namespace App\Core\Traits\Livewire;
 
 use App\Core\Dto\SortDto;
 use Livewire\Component;

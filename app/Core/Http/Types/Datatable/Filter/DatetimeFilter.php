@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Types\Datatable\Filter;
+namespace App\Core\Http\Types\Datatable\Filter;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\Contracts\View\Factory;

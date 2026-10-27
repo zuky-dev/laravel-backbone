@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Dto;
+namespace App\Core\Dto;
 
 use Carbon\Carbon;
 use App\Core\Constants\Model\FilterConstants;

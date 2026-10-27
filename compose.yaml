@@ -13,12 +13,19 @@ services:
     environment:
       CRON_ENABLED: ${CRON_ENABLED:-false}
       XDEBUG_MODE: ${XDEBUG_MODE:-debug,develop}
+      # kam sa Xdebug pripája: IDE na Windows = host.docker.internal,
+      # VS Code v Dev Containeri = localhost. Číta ho zz-xdebug.ini v image.
+      XDEBUG_CLIENT_HOST: ${XDEBUG_CLIENT_HOST:-host.docker.internal}
     volumes:
       - .:/var/www/html
       - vendor:/var/www/html/vendor # vendor v named volume - bind mount z Windows je pomalý
       - ./docker/apache/vhost.conf:/etc/apache2/sites-available/000-default.conf:ro
       - ./docker/php/php.ini:/usr/local/etc/php/conf.d/zz-project.ini:ro
       - ./docker/php/xdebug.ini:/usr/local/etc/php/conf.d/zz-project-xdebug.ini:ro
+      # Dev Containers: node_modules z vite kontajnera (Tailwind IntelliSense) a
+      # VS Code Server s rozšíreniami, aby prežil znovuvytvorenie kontajnera
+      - node_modules:/var/www/html/node_modules:ro
+      - vscode-server:/var/www/.vscode-server
     extra_hosts:
       - "host.docker.internal:host-gateway" # DB na hoste aj Xdebug -> IDE na hoste
     depends_on:
@@ -56,3 +63,4 @@ services:
 volumes:
   vendor:
   node_modules:
+  vscode-server:

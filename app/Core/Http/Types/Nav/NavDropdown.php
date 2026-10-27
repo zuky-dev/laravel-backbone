@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Types\Nav;
+namespace App\Core\Http\Types\Nav;
 
 class NavDropdown extends NavItem
 {
@@ -15,8 +15,7 @@ class NavDropdown extends NavItem
         protected ?string $icon = null,
         protected ?string $like = null,
         protected ?string $rule = null
-    ) {
-    }
+    ) {}
 
     /**
      * @param NavItem[] $children

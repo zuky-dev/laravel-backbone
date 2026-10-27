@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Traits\Livewire;
+namespace App\Core\Traits\Livewire;
 
 use App\Core\Services\UserService;
 use App\Core\Http\Requests\Admin\User\PasswordVerificationRequest;

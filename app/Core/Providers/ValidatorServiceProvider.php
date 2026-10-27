@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Providers;
+namespace App\Core\Providers;
 
 use App\Core\Rules\User\MatchCurrentPasswordRule;
 use App\Core\Rules\ValidatorExtendableRule;

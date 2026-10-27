@@ -1,0 +1,33 @@
+{
+    // VS Code Dev Containers: okno VS Code beží v kontajneri `app`. Rozšírenia,
+    // terminál aj git používajú PHP a composer z kontajnera, na Windows ich netreba.
+    // Otvorenie: Ctrl+Shift+P -> "Dev Containers: Reopen in Container".
+    "name": "${localWorkspaceFolderBasename}",
+    // Ten istý compose.yaml ako pri `docker compose up -d`, bez vlastného override.
+    // Kontajner je tak rovnaký, nech ho spustí VS Code alebo terminál. Jediný rozdiel
+    // je XDEBUG_CLIENT_HOST=localhost v .env (debugger beží v kontajneri).
+    "dockerComposeFile": "../compose.yaml",
+    "service": "app",
+    "workspaceFolder": "/var/www/html",
+    // Rovnaký používateľ ako Apache, art a composer. Súbory z editora, gitu aj
+    // terminálu potom Apache vie zapisovať.
+    "remoteUser": "www-data",
+    // Pri zatvorení VS Code kontajnery bežia ďalej, ako po `docker compose up -d`.
+    "shutdownAction": "none",
+    "customizations": {
+        "vscode": {
+            // Inštalujú sa do kontajnera, nie do VS Code na Windows.
+            "extensions": [
+                "DEVSENSE.phptools-vscode",
+                "xdebug.php-debug",
+                "onecentlin.laravel-blade",
+                "open-southeners.laravel-pint",
+                "bradlc.vscode-tailwindcss"
+            ],
+            "settings": {
+                "php.validate.executablePath": "/usr/local/bin/php",
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    }
+}

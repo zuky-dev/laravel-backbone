@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Types\Nav;
+namespace App\Core\Http\Types\Nav;
 
 abstract class NavItem
 {

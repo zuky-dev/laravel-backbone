@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Traits\Model;
+namespace App\Core\Traits\Model;
 
 use Carbon\Carbon;
 use App\Core\Models\Developer\DynamicConfig;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Constants\Dashboard;
+namespace App\Core\Constants\Dashboard;
 
 use App\Core\Models\AbstractAuthenticatable;
 use App\Core\Models\AbstractModel;
