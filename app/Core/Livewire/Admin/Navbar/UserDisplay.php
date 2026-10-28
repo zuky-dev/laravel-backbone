@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Livewire\Navbar;
+namespace App\Core\Livewire\Admin\Navbar;
 
 use App\Core\Livewire\Component;
 use Illuminate\Contracts\View\Factory;

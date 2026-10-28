@@ -6,7 +6,7 @@ namespace App\Core\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Routing\ResourceRegistrar as BaseResourceRegistrar;
 use App\Core\Routing\ResourceRegistrar;
-use Cjmellor\BrowserSessions\BrowserSessions;
+use App\Core\Services\Cjmellor\BrowserSessions;
 use MarkWalet\GitState\Drivers\GitDriver;
 use App\Core\Services\Git\GitInfoService;
 use App\Core\Http\Middleware\Telescope\TelescopeUserTrack;

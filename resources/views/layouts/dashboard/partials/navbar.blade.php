@@ -19,18 +19,18 @@
                     href="#"
                     data-bs-toggle="dropdown"
                 >
-                    @livewire(\App\Core\Livewire\Navbar\UserDisplay::class)
+                    @livewire(\App\Core\Livewire\Admin\Navbar\UserDisplay::class)
                 </a>
 
                 <div class="dropdown-menu dropdown-menu-end">
-                    {{-- <a
+                    <a
                         class="dropdown-item"
                         href="{{ route('admin.user.profile') }}"
                         wire:navigate
                     >
                         <i class="bi bi-person-gear me-1 align-middle"></i>
                         <span>{{ __('dashboard.navbar.profile') }}</span>
-                    </a> --}}
+                    </a>
                     <div class="dropdown-divider"></div>
                     @livewire(\App\Auth\Livewire\Logout::class)
                 </div>
