@@ -10,7 +10,7 @@ use App\Core\Services\Cjmellor\BrowserSessions;
 use MarkWalet\GitState\Drivers\GitDriver;
 use App\Core\Services\Git\GitInfoService;
 use App\Core\Http\Middleware\Telescope\TelescopeUserTrack;
-use Illuminate\Routing\Route;
+use Route;
 use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
@@ -55,8 +55,8 @@ class AppServiceProvider extends ServiceProvider
                 'as' => "$prefix."
             ], $config), function () use ($class) {
                 Route::get('/', [$class, 'index'])->name('index');
-                Route::get('create', [$class, 'create'])->name('create');
-                Route::get('{model}', [$class, 'show'])->name('show');
+                // Route::get('create', [$class, 'create'])->name('create');
+                // Route::get('{model}', [$class, 'show'])->name('show');
             });
         });
     }

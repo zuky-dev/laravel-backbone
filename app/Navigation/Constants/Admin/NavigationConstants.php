@@ -16,16 +16,13 @@ final class NavigationConstants
     final public static function navigation(): array
     {
         return [
-            // NavGroup::make(
-            //     __('navigation.admin.group.' . AuthConstants::CAN_ADMIN),
-            //     [
-            //         NavDropdown::make(__('navigation.admin.dropdown.users'), [
-            //             NavLink::make(__('navigation.admin.crud.index'), 'admin.users.index', [], 'list'),
-            //             NavLink::make(__('navigation.admin.crud.create'), 'admin.users.create', [], 'plus')
-            //         ], 'people-fill', 'dashboard/users*')
-            //     ],
-            //     AuthConstants::CAN_ADMIN
-            // ),
+            NavGroup::make(
+                __('navigation.admin.group.' . AuthConstants::CAN_ADMIN),
+                [
+                    NavLink::make(__('navigation.admin.dropdown.users'), 'admin.users.index', [], 'people-fill'),
+                ],
+                AuthConstants::CAN_ADMIN
+            ),
             // NavGroup::make(
             //     __('navigation.admin.group.' . AuthConstants::CAN_LOGWATCH),
             //     [

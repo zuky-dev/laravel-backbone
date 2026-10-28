@@ -9,10 +9,10 @@ use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    // public function index(): View
-    // {
-    //     return view('admin.users.index');
-    // }
+    public function index(): View
+    {
+        return view('core.admin.user.index');
+    }
 
     // public function form(?User $user = null): View
     // {
