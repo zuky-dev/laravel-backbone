@@ -1,4 +1,4 @@
-<x-form.input
+<x-dashboard.form.input
     :id="$id"
     :label="$label"
     :wire="$wire ?? null"

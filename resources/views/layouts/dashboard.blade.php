@@ -52,7 +52,6 @@
         </div>
 
         @include('layouts.dashboard.partials.pageloader')
-        <livewire:dashboard.modal-container />
     </div>
     @livewireScriptConfig
     @stack('alpine')

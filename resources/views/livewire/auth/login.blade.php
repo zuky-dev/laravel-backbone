@@ -61,18 +61,18 @@
                 </div>
             @enderror
             <form wire:submit.prevent="login">
-                <x-form.input
+                <x-dashboard.form.input
                     id="email"
                     :label="__('auth.form.email')"
                     wire="email"
                 />
-                <x-form.input
+                <x-dashboard.form.input
                     id="password"
                     type="password"
                     :label="__('auth.form.password')"
                     wire="password"
                 />
-                <x-form.check
+                <x-dashboard.form.check
                     id="remember"
                     :boxes="[
                         __('auth.form.remember') => true,
