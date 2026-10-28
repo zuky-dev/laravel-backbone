@@ -1,20 +1,20 @@
 <?php
 
-namespace App\Core\Livewire\Auth;
+namespace App\Auth\Livewire;
 
 use Illuminate\View\View;
 use App\Core\Livewire\Component;
-use App\Core\Services\UserService;
-use App\Core\Constants\AuthConstants;
+use App\Auth\Constants\AuthConstants;
+use App\Auth\Services\AuthService;
 use Illuminate\Contracts\View\Factory;
-use App\Core\Http\Requests\Auth\RegisterRequest;
+use App\Auth\Http\Requests\RegisterRequest;
 use App\Core\Traits\Livewire\LivewireDashboardTrait;
 
 class Register extends Component
 {
     use LivewireDashboardTrait;
 
-    private UserService $userService;
+    private AuthService $authService;
 
     public string $account;
     public string $email;
@@ -26,7 +26,7 @@ class Register extends Component
      */
     public function boot(): void
     {
-        $this->userService = resolve(UserService::class);
+        $this->authService = resolve(AuthService::class);
     }
 
     public function updated($field): void
@@ -48,7 +48,7 @@ class Register extends Component
     {
         $data = $this->validateViaRequest(RegisterRequest::class);
 
-        $user = $this->userService->create($data);
+        $user = $this->authService->create($data);
         $user->assignRole(AuthConstants::ROLE_USER);
 
         $this->addFlash('register', __('auth.alerts.success.register', ['account' => $user->account]));

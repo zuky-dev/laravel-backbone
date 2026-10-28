@@ -94,7 +94,7 @@
                 role="tabpanel"
                 wire:ignore.self
             >
-                @livewire(\App\Core\Livewire\Auth\Register::class)
+                @livewire(\App\Auth\Livewire\Register::class)
             </div>
         @endif
     </div>

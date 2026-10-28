@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Core\Http\Middleware\Telescope\TelescopeReferenceUuid;
 use App\Core\Http\Middleware\Telescope\TelescopeUserTrack;
 use App\Core\Constants\Dashboard\NotificationConstants;
-use App\Core\Http\Middleware\Authenticate;
+use App\Auth\Http\Middleware\Authenticate;
 use App\Core\Initializers\AppModuleRegistrar;
 use Illuminate\Console\Scheduling\Schedule;
 

@@ -2,7 +2,7 @@
 
 namespace App\Core\Traits\Livewire;
 
-use App\Core\Services\UserService;
+use App\Auth\Services\AuthService;
 use App\Core\Http\Requests\Admin\User\PasswordVerificationRequest;
 
 /**
@@ -10,11 +10,11 @@ use App\Core\Http\Requests\Admin\User\PasswordVerificationRequest;
  */
 trait LivewirePasswordVerificationTrait
 {
-    protected UserService $userServiceForTrait;
+    protected AuthService $authServiceForTrait;
 
-    public function bootLivewirePasswordVerificationTrait(UserService $userServiceForTrait): void
+    public function bootLivewirePasswordVerificationTrait(AuthService $authServiceForTrait): void
     {
-        $this->userServiceForTrait = $userServiceForTrait;
+        $this->authServiceForTrait = $authServiceForTrait;
     }
 
     public function verifyPassword(string $password): bool
@@ -24,6 +24,6 @@ trait LivewirePasswordVerificationTrait
             PasswordVerificationRequest::class
         )['password'] ?? null;
 
-        return $this->userServiceForTrait->checkPassword($password);
+        return $this->authServiceForTrait->checkPassword($password);
     }
 }

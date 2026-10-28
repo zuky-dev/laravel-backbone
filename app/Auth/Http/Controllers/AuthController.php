@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Http\Controllers\Auth;
+namespace App\Auth\Http\Controllers;
 
 use Auth;
 use RuntimeException;

@@ -4,7 +4,7 @@ namespace App\Core\Constants\Admin;
 
 use App\Core\Http\Types\Nav\NavItem;
 use App\Core\Http\Types\Nav\NavLink;
-use App\Core\Constants\AuthConstants;
+use App\Auth\Constants\AuthConstants;
 use App\Core\Http\Types\Nav\NavGroup;
 use App\Core\Http\Types\Nav\NavDropdown;
 

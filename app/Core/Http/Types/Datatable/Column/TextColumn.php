@@ -4,7 +4,7 @@ namespace App\Core\Http\Types\Datatable\Column;
 
 use Str;
 use App\Core\Models\AbstractModel;
-use App\Core\Models\AbstractAuthenticatable;
+use App\Auth\Models\AbstractAuthenticatable;
 
 class TextColumn extends Column
 {

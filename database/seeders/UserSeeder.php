@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Core\Constants\AuthConstants;
+use App\Auth\Constants\AuthConstants;
 use App\Core\Models\User;
 use Illuminate\Database\Seeder;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Models;
+namespace App\Auth\Models;
 
 use App\Core\Traits\ModelTrait;
 use Laravel\Sanctum\HasApiTokens;

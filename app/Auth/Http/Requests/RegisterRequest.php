@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Http\Requests\Auth;
+namespace App\Auth\Http\Requests;
 
 use App\Core\Http\Requests\LiveRequest;
 

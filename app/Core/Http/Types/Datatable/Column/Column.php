@@ -2,7 +2,7 @@
 
 namespace App\Core\Http\Types\Datatable\Column;
 
-use App\Core\Models\AbstractAuthenticatable;
+use App\Auth\Models\AbstractAuthenticatable;
 use App\Core\Models\AbstractModel;
 
 abstract class Column

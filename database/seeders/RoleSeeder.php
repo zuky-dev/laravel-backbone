@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Core\Constants\AuthConstants;
+use App\Auth\Constants\AuthConstants;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;

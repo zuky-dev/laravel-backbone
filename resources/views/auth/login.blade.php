@@ -3,5 +3,5 @@
 @section('title', __('auth.form.login'))
 
 @section('content')
-    @livewire(\App\Core\Livewire\Auth\Login::class)
+    @livewire(\App\Auth\Livewire\Login::class)
 @endsection

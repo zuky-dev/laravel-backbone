@@ -3,7 +3,7 @@
 namespace App\Core\Http\Types\Datatable\Column\Partials;
 
 use App\Core\Models\AbstractModel;
-use App\Core\Models\AbstractAuthenticatable;
+use App\Auth\Models\AbstractAuthenticatable;
 use App\Core\Constants\Dashboard\TableConstants;
 
 class ActionButton extends AbstractButton

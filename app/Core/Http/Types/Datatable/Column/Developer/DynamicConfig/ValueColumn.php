@@ -3,7 +3,7 @@
 namespace App\Core\Http\Types\Datatable\Column\Developer\DynamicConfig;
 
 use App\Core\Models\AbstractModel;
-use App\Core\Models\AbstractAuthenticatable;
+use App\Auth\Models\AbstractAuthenticatable;
 use App\Core\Models\Developer\DynamicConfig;
 use App\Core\Http\Types\Datatable\Column\Column;
 

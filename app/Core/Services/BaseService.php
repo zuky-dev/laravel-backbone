@@ -8,7 +8,7 @@ use App\Core\Models\AbstractModel;
 use App\Core\Traits\Model\HasSort;
 use App\Core\Traits\Model\HasFilter;
 use App\Core\Traits\Model\HasSearch;
-use App\Core\Models\AbstractAuthenticatable;
+use App\Auth\Models\AbstractAuthenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\SoftDeletes;

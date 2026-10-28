@@ -2,8 +2,6 @@
 
 namespace App\Core\Providers;
 
-use App\Core\Rules\User\MatchCurrentPasswordRule;
-use App\Core\Rules\ValidatorExtendableRule;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ServiceProvider;
 
@@ -12,9 +10,7 @@ class ValidatorServiceProvider extends ServiceProvider
     /**
      * @var string[]
      */
-    private const RULES = [
-        MatchCurrentPasswordRule::class
-    ];
+    private const RULES = [];
 
     /**
      * Register services.

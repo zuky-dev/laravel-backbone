@@ -1,18 +1,18 @@
 <?php
 
-namespace App\Core\Livewire\Auth;
+namespace App\Auth\Livewire;
 
+use App\Auth\Services\AuthService;
 use Illuminate\View\View;
 use App\Core\Livewire\Component;
-use App\Core\Services\UserService;
 use Illuminate\Routing\Redirector;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
-use App\Core\Http\Requests\Auth\LoginRequest;
+use App\Auth\Http\Requests\LoginRequest;
 
 class Login extends Component
 {
-    private UserService $userService;
+    private AuthService $authService;
 
     public bool $showRegister;
 
@@ -27,7 +27,7 @@ class Login extends Component
 
     public function boot(): void
     {
-        $this->userService = resolve(UserService::class);
+        $this->authService = resolve(AuthService::class);
         $this->showRegister = config('auth.operation.register');
     }
 
@@ -42,7 +42,7 @@ class Login extends Component
     {
         $this->validateViaRequest(LoginRequest::class);
 
-        if ($this->userService->attemptToAuth($this->email, $this->password, $this->remember)) {
+        if ($this->authService->attemptToAuth($this->email, $this->password, $this->remember)) {
             return redirect()->route('admin.home');
         } else {
             $this->addError('login', __('auth.alerts.error.login'));

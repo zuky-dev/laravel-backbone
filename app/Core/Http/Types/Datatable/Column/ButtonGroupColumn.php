@@ -3,7 +3,7 @@
 namespace App\Core\Http\Types\Datatable\Column;
 
 use App\Core\Http\Types\Datatable\Column\Partials\Button;
-use App\Core\Models\AbstractAuthenticatable;
+use App\Auth\Models\AbstractAuthenticatable;
 use App\Core\Models\AbstractModel;
 
 class ButtonGroupColumn extends Column

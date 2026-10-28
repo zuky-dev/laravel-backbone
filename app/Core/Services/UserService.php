@@ -19,11 +19,6 @@ class UserService extends BaseService
         self::addToMethods(static::UPDATE_METHODS, 'setPassword');
     }
 
-    public function attemptToAuth(string $email, string $password, bool $remember = false): bool
-    {
-        return Auth::attempt(['email' => $email, 'password' => $password], $remember);
-    }
-
     public function getByMail(string $email): ?User
     {
         /**
@@ -52,16 +47,6 @@ class UserService extends BaseService
     public function deleteOtherSessions(string $password): void
     {
         BrowserSessions::logoutOtherSessions($password);
-    }
-
-    public function checkPassword(?string $password): bool
-    {
-        /**
-         * @var User $user
-         */
-        $user = request()->user();
-
-        return Hash::check($password, $user->password);
     }
 
     protected function setPassword(User $model, array $data): void

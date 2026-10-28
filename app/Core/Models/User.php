@@ -3,6 +3,8 @@
 namespace App\Core\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use App\Auth\Models\AbstractAuthenticatable;
 use App\Core\Constants\Database\DbConstants;
 
 class User extends AbstractAuthenticatable

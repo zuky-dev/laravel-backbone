@@ -2,7 +2,7 @@
 
 namespace App\Core\Constants\Dashboard;
 
-use App\Core\Models\AbstractAuthenticatable;
+use App\Auth\Models\AbstractAuthenticatable;
 use App\Core\Models\AbstractModel;
 
 final class TableConstants

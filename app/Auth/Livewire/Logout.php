@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Core\Livewire\Auth;
+namespace App\Auth\Livewire;
 
+use App\Auth\Services\AuthService;
 use Auth;
 use Illuminate\View\View;
 use App\Core\Livewire\Component;
@@ -11,6 +12,13 @@ use Illuminate\Contracts\View\Factory;
 
 class Logout extends Component
 {
+    private AuthService $authService;
+
+    public function boot(): void
+    {
+        $this->authService = resolve(AuthService::class);
+    }
+
     public function render(): Factory | View
     {
         return view('livewire.auth.logout');
@@ -18,7 +26,7 @@ class Logout extends Component
 
     public function logout(): Redirector|RedirectResponse
     {
-        Auth::logout();
+        $this->authService->logout();
 
         return redirect()->route('login');
     }
