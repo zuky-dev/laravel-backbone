@@ -34,14 +34,14 @@ final class NavigationConstants
             //     ],
             //     AuthConstants::CAN_LOGWATCH
             // ),
-            // NavGroup::make(
-            //     __('navigation.admin.group.' . AuthConstants::CAN_SUPERADMIN),
-            //     [
-            //         NavLink::make(__('navigation.admin.dropdown.dynamic-config'), 'admin.dynamic-config.index', [], 'gear'),
-            //         NavLink::make(__('navigation.admin.dropdown.env'), 'admin.env.show', [], 'file-earmark-lock'),
-            //     ],
-            //     AuthConstants::CAN_SUPERADMIN
-            // )
+            NavGroup::make(
+                __('navigation.admin.group.' . AuthConstants::CAN_SUPERADMIN),
+                [
+                    // NavLink::make(__('navigation.admin.dropdown.dynamic-config'), 'admin.dynamic-config.index', [], 'gear'),
+                    NavLink::make(__('navigation.admin.dropdown.env'), 'admin.env.show', [], 'file-earmark-lock'),
+                ],
+                AuthConstants::CAN_SUPERADMIN
+            )
         ];
     }
 }
