@@ -1,6 +1,6 @@
 @extends('layouts.dashboard')
 
-@section('title', __('admin/users.index.title'))
+@section('title', __('admin/user.index.title'))
 
 @section('content')
 @endsection
