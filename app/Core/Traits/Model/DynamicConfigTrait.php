@@ -3,7 +3,7 @@
 namespace App\Core\Traits\Model;
 
 use Carbon\Carbon;
-use App\Core\Models\Developer\DynamicConfig;
+use App\Core\Models\DynamicConfig;
 
 trait DynamicConfigTrait
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Constants\Admin\Developer;
+namespace App\Core\Constants\Admin;
 
 final class EnvConstants
 {

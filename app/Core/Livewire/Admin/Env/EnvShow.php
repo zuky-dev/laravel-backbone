@@ -6,7 +6,7 @@ use Auth;
 use Illuminate\View\View;
 use App\Core\Livewire\Admin\Component;
 use Illuminate\Contracts\View\Factory;
-use App\Core\Constants\Admin\Developer\EnvConstants;
+use App\Core\Constants\Admin\EnvConstants;
 use App\Core\Constants\Dashboard\NotificationConstants;
 use App\Core\Traits\Livewire\LivewirePasswordVerificationTrait;
 

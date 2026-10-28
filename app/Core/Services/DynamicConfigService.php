@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Core\Services\Developer;
+namespace App\Core\Services;
 
 use Exception;
 use App\Core\Services\BaseService;
-use App\Core\Models\Developer\DynamicConfig;
+use App\Core\Models\DynamicConfig;
 
 class DynamicConfigService extends BaseService
 {

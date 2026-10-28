@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Models\Developer;
+namespace App\Core\Models;
 
 use App\Core\Models\AbstractModel;
 use App\Core\Traits\Model\HasSearch;

@@ -4,7 +4,7 @@ namespace App\Core\Http\Types\Datatable\Column\Logs\InfoLog;
 
 use App\Core\Models\AbstractModel;
 use App\Auth\Models\AbstractAuthenticatable;
-use App\Core\Models\Developer\DynamicConfig;
+use App\Core\Models\DynamicConfig;
 use App\Core\Http\Types\Datatable\Column\Column;
 
 class SeverityColumn extends Column

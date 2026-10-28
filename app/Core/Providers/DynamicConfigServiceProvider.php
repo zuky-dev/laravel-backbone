@@ -3,7 +3,7 @@
 namespace App\Core\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use App\Core\Services\Developer\DynamicConfigService;
+use App\Core\Services\DynamicConfigService;
 
 class DynamicConfigServiceProvider extends ServiceProvider
 {
