@@ -19,7 +19,7 @@
                     href="#"
                     data-bs-toggle="dropdown"
                 >
-                    @livewire(\App\Core\Livewire\Admin\Navbar\UserDisplay::class)
+                    @livewire(\App\Core\Livewire\Admin\Dashboard\UserDisplay::class)
                 </a>
 
                 <div class="dropdown-menu dropdown-menu-end">

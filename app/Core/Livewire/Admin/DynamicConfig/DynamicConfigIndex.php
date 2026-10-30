@@ -84,7 +84,7 @@ class DynamicConfigIndex extends Component
 
     public function openEditModal(int|string $configName): void
     {
-        $this->openModal('core.admin.dynamic-config.form', [
+        $this->openModal(DynamicConfigForm::class, [
             'configName' => $configName
         ]);
     }

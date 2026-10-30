@@ -52,6 +52,7 @@
         </div>
 
         @include('layouts.dashboard.partials.pageloader')
+        @livewire(\App\Core\Livewire\Admin\Dashboard\ModalContainer::class)
     </div>
     @livewireScriptConfig
     @stack('alpine')

@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Livewire\Developer\DynamicConfig;
+namespace App\Core\Livewire\Admin\DynamicConfig;
 
 use Illuminate\View\View;
-use App\Livewire\Admin\Component;
+use App\Core\Livewire\Admin\Component;
 use Illuminate\Contracts\View\Factory;
-use App\Models\Developer\DynamicConfig;
-use App\Traits\Livewire\LivewireModalTrait;
-use App\Services\Developer\DynamicConfigService;
-use App\Constants\Dashboard\NotificationConstants;
-use App\Http\Requests\Admin\DynamicConfig\DynamicConfigRequest;
+use App\Core\Models\DynamicConfig;
+use App\Core\Traits\Livewire\LivewireModalTrait;
+use App\Core\Services\DynamicConfigService;
+use App\Core\Constants\Dashboard\NotificationConstants;
+use App\Core\Http\Requests\Admin\DynamicConfig\DynamicConfigRequest;
 
-class Form extends Component
+class DynamicConfigForm extends Component
 {
     use LivewireModalTrait;
 
@@ -42,7 +42,7 @@ class Form extends Component
 
     public function render(): Factory | View
     {
-        return view('livewire.developer.dynamic-config.form');
+        return view('livewire.core.admin.dynamic-config.dynamic-config-form');
     }
 
     public function updateValue(): void
@@ -54,7 +54,7 @@ class Form extends Component
             $data
         );
 
-        $this->dispatch('refreshComponent')->to(Index::class);
+        $this->dispatch('refreshComponent')->to(DynamicConfigIndex::class);
 
         $this->addNotification(
             NotificationConstants::TYPE_SUCCESS,

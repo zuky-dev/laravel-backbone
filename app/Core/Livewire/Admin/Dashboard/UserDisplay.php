@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Livewire\Admin\Navbar;
+namespace App\Core\Livewire\Admin\Dashboard;
 
 use App\Core\Livewire\Component;
 use Illuminate\Contracts\View\Factory;
@@ -24,6 +24,6 @@ class UserDisplay extends Component
 
     public function render(): Factory | View
     {
-        return view('livewire.core.navbar.user-display');
+        return view('livewire.core.admin.dashboard.user-display');
     }
 }

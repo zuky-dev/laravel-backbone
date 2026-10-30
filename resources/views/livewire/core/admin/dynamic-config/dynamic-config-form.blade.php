@@ -1,4 +1,4 @@
-<x-bootstrap.modal
+<x-dashboard.bootstrap.modal
     :title="__('dashboard.forms.edit') . ': ' . $dynamicConfig->label"
     :index="$index"
 >
@@ -22,7 +22,7 @@
             wire="label"
         />
         @switch($dynamicConfig->type)
-            @case(\App\Models\Developer\DynamicConfig::TYPE_STRING)
+            @case(\App\Core\Models\DynamicConfig::TYPE_STRING)
                 <x-dashboard.form.input
                     id="dynamic-config-value"
                     :label="__('admin/developer.dynamic-config.edit.value')"
@@ -30,7 +30,7 @@
                 />
             @break
 
-            @case(\App\Models\Developer\DynamicConfig::TYPE_DATETIME)
+            @case(\App\Core\Models\DynamicConfig::TYPE_DATETIME)
                 <x-dashboard.form.datetime
                     id="dynamic-config-value"
                     :label="__('admin/developer.dynamic-config.edit.value')"
@@ -38,7 +38,7 @@
                 />
             @break
 
-            @case(\App\Models\Developer\DynamicConfig::TYPE_FLOAT)
+            @case(\App\Core\Models\DynamicConfig::TYPE_FLOAT)
                 <x-dashboard.form.input
                     id="dynamic-config-value"
                     :label="__('admin/developer.dynamic-config.edit.value')"
@@ -50,7 +50,7 @@
                 />
             @break
 
-            @case(\App\Models\Developer\DynamicConfig::TYPE_INTEGER)
+            @case(\App\Core\Models\DynamicConfig::TYPE_INTEGER)
                 <x-dashboard.form.input
                     id="dynamic-config-value"
                     :label="__('admin/developer.dynamic-config.edit.value')"
@@ -62,7 +62,7 @@
                 />
             @break
 
-            @case(\App\Models\Developer\DynamicConfig::TYPE_BOOLEAN)
+            @case(\App\Core\Models\DynamicConfig::TYPE_BOOLEAN)
                 <x-dashboard.form.radio
                     id="dynamic-config-value"
                     :label="__('admin/developer.dynamic-config.edit.value')"
@@ -75,7 +75,7 @@
                 />
             @break
 
-            @case(\App\Models\Developer\DynamicConfig::TYPE_JSON)
+            @case(\App\Core\Models\DynamicConfig::TYPE_JSON)
                 <x-dashboard.form.code
                     id="dynamic-config-value"
                     :label="__('admin/developer.dynamic-config.edit.value')"
@@ -99,4 +99,4 @@
             </div>
         </div>
     </form>
-</x-bootstrap.modal>
+</x-dashboard.bootstrap.modal>
