@@ -25,7 +25,7 @@ class ValueColumn extends Column
          * @var DynamicConfig $model
          */
 
-        return view('datatable.column.developer.dynamic-config.value-column', [
+        return view('core.admin.dynamic-config.partials.value', [
             'type' => $model->type,
             'value' => $model->{$this->field}
         ])->render();

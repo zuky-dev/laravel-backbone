@@ -41,7 +41,7 @@ class ActionButton extends AbstractButton
         $slot = $this->name;
 
         if ($this->icon) {
-            $slot = view('components.bootstrap.icon', [
+            $slot = view('components.dashboard.bootstrap.icon', [
                 'icon' => $this->icon,
                 'classes' => empty($slot) ? '' : 'me-1'
             ]) . (empty($slot) ? '' : "<span>$slot</span>");
@@ -49,7 +49,7 @@ class ActionButton extends AbstractButton
 
         $modelId = $model?->{$this->modelIdentifier}; // Safe access with null check
 
-        return view('components.bootstrap.action-button', [
+        return view('components.dashboard.bootstrap.action-button', [
             'attributes' => $this->attributes,
             'type' => $this->type,
             'classes' => $this->classes,

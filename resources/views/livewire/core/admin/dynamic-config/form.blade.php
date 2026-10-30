@@ -9,7 +9,7 @@
     <div class="row mb-2">
         <div class="col-4">{{ __('admin/developer.dynamic-config.edit.default-value') }}:</div>
         <div class="col-8">
-            @include('datatable.column.developer.dynamic-config.value-column', [
+            @include('core.admin.dynamic-config.partials.value', [
                 'type' => $dynamicConfig->type,
                 'value' => $dynamicConfig->defaultValue,
             ])

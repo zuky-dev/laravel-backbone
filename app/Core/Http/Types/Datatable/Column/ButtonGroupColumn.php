@@ -32,7 +32,7 @@ class ButtonGroupColumn extends Column
             $buttons .= $button->render($model);
         }
 
-        return view('components.bootstrap.button-group', [
+        return view('components.dashboard.bootstrap.button-group', [
             'model' => $model,
             'classes' => $this->classes,
             'slot' => $buttons

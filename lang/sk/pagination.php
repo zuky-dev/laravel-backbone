@@ -8,5 +8,6 @@ return [
     ],
     'results' => 'Výsledky',
     'to' => 'až',
-    'of' => 'z'
+    'of' => 'z',
+    'none' => 'Žiadne výsledky'
 ];

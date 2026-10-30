@@ -41,7 +41,7 @@ class Button extends AbstractButton
         $slot = $this->name;
 
         if ($this->icon) {
-            $slot = view('components.bootstrap.icon', [
+            $slot = view('components.dashboard.bootstrap.icon', [
                 'icon' => $this->icon,
                 'classes' => empty($slot) ? '' : 'me-1'
             ]) . (empty($slot) ? '' : "<span>$slot</span>");
@@ -51,7 +51,7 @@ class Button extends AbstractButton
 
         TableConstants::switchUseModel($routeArgs, $model);
 
-        return view('components.bootstrap.button', [
+        return view('components.dashboard.bootstrap.button', [
             'href' => is_null($this->route) ? null : route($this->route, $routeArgs),
             'attributes' => $this->attributes,
             'type' => $this->type,
