@@ -18,6 +18,7 @@ return [
             'exceptions' => 'Chybové hlášky',
             'info-logs' => 'Systémové správy',
             'request-logs' => 'Záznamy prístupov',
+            'schedule-logs' => 'Záznamy schedulera',
             'dynamic-config' => 'Konfigurácia',
             'env' => 'Prostredie'
         ]

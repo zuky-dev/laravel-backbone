@@ -133,5 +133,19 @@ return [
                 'payload' => 'Parametre',
             ]
         ]
-    ]
+    ],
+    'schedule-logs' => [
+        'index' => [
+            'title' => 'Záznamy schedulera',
+            'columns' => [
+                'command' => 'Príkaz',
+                'expression' => 'Nastavenie',
+                'commit' => 'Commit',
+                'created-at' => 'Spustenie',
+            ],
+            'filter' => [
+                'created-between' => 'Vytvorené medzi',
+            ]
+        ],
+    ],
 ];

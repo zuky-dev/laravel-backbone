@@ -29,7 +29,7 @@ final class NavigationConstants
                     NavLink::make(__('navigation.admin.dropdown.exceptions'), 'admin.logs.exception-log.index', [], 'bug'),
                     NavLink::make(__('navigation.admin.dropdown.info-logs'), 'admin.logs.info-log.index', [], 'info'),
                     NavLink::make(__('navigation.admin.dropdown.request-logs'), 'admin.logs.request-log.index', [], 'universal-access'),
-                    NavLink::make('SCHEDULE', 'admin.logs.schedule.index', [], 'clock'),
+                    NavLink::make(__('navigation.admin.dropdown.schedule-logs'), 'admin.logs.schedule-log.index', [], 'clock'),
                     NavLink::make('CACHE', 'admin.logs.cache.index', [], 'database-gear'),
                 ],
                 AuthConstants::CAN_LOGWATCH

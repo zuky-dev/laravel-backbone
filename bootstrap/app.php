@@ -70,9 +70,6 @@ $appBuilder = Application::configure(basePath: dirname(__DIR__))
             }
         });
     });
-// ->withSchedule(function (Schedule $schedule) {
-//     (require base_path('routes/console.php'))($schedule);
-// });
 
 $moduleRegistrar = new AppModuleRegistrar();
 

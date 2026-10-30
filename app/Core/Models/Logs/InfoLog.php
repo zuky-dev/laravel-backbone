@@ -6,7 +6,6 @@ use App\Core\Traits\Model\HasSort;
 use App\Core\Traits\Model\HasFilter;
 use App\Core\Traits\Model\HasSearch;
 use App\Core\Constants\Model\SortConstants;
-use App\Core\Constants\Model\FilterConstants;
 use Illuminate\Database\Eloquent\Builder;
 use App\Core\Constants\Admin\Logs\LogConstants;
 use Illuminate\Database\Eloquent\Casts\Attribute;

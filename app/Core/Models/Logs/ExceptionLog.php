@@ -2,7 +2,6 @@
 
 namespace App\Core\Models\Logs;
 
-use App\Core\Models\User;
 use App\Core\Traits\Model\HasSort;
 use App\Core\Traits\Model\HasFilter;
 use App\Core\Traits\Model\HasSearch;

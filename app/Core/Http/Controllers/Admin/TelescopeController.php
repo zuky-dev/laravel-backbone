@@ -20,7 +20,7 @@ class TelescopeController extends Controller
     {
         return response()->streamDownload(
             function () use ($infoLog) {
-                echo view('admin.template.info-log-txt', ['infoLog' => $infoLog])->render();
+                echo view('core.templates.info-log-txt', ['infoLog' => $infoLog])->render();
             },
             config('app.name') . '-log-' . $infoLog->reference . '-at-' .
                 $infoLog->createdAt->format('Y-m-d') . '.txt'
@@ -36,7 +36,7 @@ class TelescopeController extends Controller
     {
         return response()->streamDownload(
             function () use ($exceptionLog) {
-                echo view('admin.template.exception-log-txt', ['exceptionLog' => $exceptionLog])->render();
+                echo view('core.templates.exception-log-txt', ['exceptionLog' => $exceptionLog])->render();
             },
             config('app.name') . '-exception-' . $exceptionLog->reference . '-at-' .
                 $exceptionLog->createdAt->format('Y-m-d') . '.txt'
@@ -52,16 +52,16 @@ class TelescopeController extends Controller
     {
         return response()->streamDownload(
             function () use ($requestLog) {
-                echo view('admin.template.request-log-txt', ['requestLog' => $requestLog])->render();
+                echo view('core.templates.request-log-txt', ['requestLog' => $requestLog])->render();
             },
             config('app.name') . '-access-log-' . $requestLog->reference . '-at-' .
                 $requestLog->createdAt->format('Y-m-d') . '.txt'
         );
     }
 
-    public function schedule(): View
+    public function scheduleLogs(): View
     {
-        return view('core.admin.telescope.schedule');
+        return view('core.admin.telescope.schedule-logs');
     }
 
     public function cache(): View
