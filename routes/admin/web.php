@@ -33,8 +33,6 @@ Route::group([
     Route::get('request-logs/{requestLog}/download', [TelescopeController::class, 'requestLogDownload'])->name('request-log.download');
 
     Route::get('schedule-logs', [TelescopeController::class, 'scheduleLogs'])->name('schedule-log.index');
-
-    Route::get('cache', [TelescopeController::class, 'cache'])->name('cache.index');
 });
 
 /**

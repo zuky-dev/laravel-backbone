@@ -63,9 +63,4 @@ class TelescopeController extends Controller
     {
         return view('core.admin.telescope.schedule-logs');
     }
-
-    public function cache(): View
-    {
-        return view('core.admin.telescope.cache');
-    }
 }
