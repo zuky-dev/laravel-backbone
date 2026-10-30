@@ -23,17 +23,17 @@ final class NavigationConstants
                 ],
                 AuthConstants::CAN_ADMIN
             ),
-            // NavGroup::make(
-            //     __('navigation.admin.group.' . AuthConstants::CAN_LOGWATCH),
-            //     [
-            //         NavLink::make(__('navigation.admin.dropdown.exceptions'), 'admin.logs.exception.index', [], 'bug'),
-            //         NavLink::make(__('navigation.admin.dropdown.info-logs'), 'admin.logs.info-log.index', [], 'info'),
-            //         NavLink::make(__('navigation.admin.dropdown.access-logs'), 'admin.logs.access.index', [], 'universal-access'),
-            //         NavLink::make('SCHEDULE', 'admin.logs.schedule.index', [], 'clock'),
-            //         NavLink::make('CACHE', 'admin.logs.cache.index', [], 'database-gear'),
-            //     ],
-            //     AuthConstants::CAN_LOGWATCH
-            // ),
+            NavGroup::make(
+                __('navigation.admin.group.' . AuthConstants::CAN_LOGWATCH),
+                [
+                    NavLink::make(__('navigation.admin.dropdown.exceptions'), 'admin.logs.exception-log.index', [], 'bug'),
+                    NavLink::make(__('navigation.admin.dropdown.info-logs'), 'admin.logs.info-log.index', [], 'info'),
+                    NavLink::make(__('navigation.admin.dropdown.request-logs'), 'admin.logs.request-log.index', [], 'universal-access'),
+                    NavLink::make('SCHEDULE', 'admin.logs.schedule.index', [], 'clock'),
+                    NavLink::make('CACHE', 'admin.logs.cache.index', [], 'database-gear'),
+                ],
+                AuthConstants::CAN_LOGWATCH
+            ),
             NavGroup::make(
                 __('navigation.admin.group.' . AuthConstants::CAN_SUPERADMIN),
                 [

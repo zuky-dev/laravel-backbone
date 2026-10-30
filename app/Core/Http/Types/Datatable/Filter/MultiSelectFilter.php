@@ -21,7 +21,7 @@ class MultiSelectFilter extends Filter
 
     public function renderFilter(): string|View|Factory
     {
-        return view('components.filter.multi-select', [
+        return view('components.dashboard.filter.multi-select', [
             'title' => $this->title,
             'key' => $this->filterKey,
             'clause' => $this->clause,

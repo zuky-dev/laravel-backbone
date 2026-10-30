@@ -1,19 +1,19 @@
 <?php
 
-namespace App\Core\Services\Logs\Telescope;
+namespace App\Core\Services\Logs;
 
 use App\Core\Services\BaseService;
-use App\Core\Models\Logs\Telescope\InfoLog;
+use App\Core\Models\Logs\RequestLog;
 
-class InfoLogService extends BaseService
+class RequestLogService extends BaseService
 {
     public function __construct(
-        InfoLog $model
+        RequestLog $model
     ) {
         parent::__construct($model);
     }
 
-    public function findByUuid(string $name): ?InfoLog
+    public function findByUuid(string $name): ?RequestLog
     {
         return $this->model
             ->where('uuid', $name)

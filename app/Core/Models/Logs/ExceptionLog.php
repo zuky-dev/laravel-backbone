@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Models\Logs\Telescope;
+namespace App\Core\Models\Logs;
 
 use App\Core\Models\User;
 use App\Core\Traits\Model\HasSort;

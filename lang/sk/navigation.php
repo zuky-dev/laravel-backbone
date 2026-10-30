@@ -17,7 +17,7 @@ return [
             'users' => 'Používatelia',
             'exceptions' => 'Chybové hlášky',
             'info-logs' => 'Systémové správy',
-            'access-logs' => 'Záznamy prístupov',
+            'request-logs' => 'Záznamy prístupov',
             'dynamic-config' => 'Konfigurácia',
             'env' => 'Prostredie'
         ]

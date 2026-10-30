@@ -27,7 +27,7 @@ class SelectFilter extends Filter
 
     public function renderFilter(): string|View|Factory
     {
-        return view('components.filter.select', [
+        return view('components.dashboard.filter.select', [
             'title' => $this->title,
             'key' => $this->filterKey,
             'clause' => $this->clause,

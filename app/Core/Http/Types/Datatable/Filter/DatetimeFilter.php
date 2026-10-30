@@ -25,7 +25,7 @@ class DatetimeFilter extends DateFilter
 
     public function renderFilter(): string|View|Factory
     {
-        return view('components.filter.datetime', [
+        return view('components.dashboard.filter.datetime', [
             'title' => $this->title,
             'key' => $this->filterKey,
             'clause' => $this->clause,

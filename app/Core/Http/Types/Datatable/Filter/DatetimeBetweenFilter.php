@@ -16,7 +16,7 @@ class DatetimeBetweenFilter extends DateBetweenFilter
 
     public function renderFilter(): string|View|Factory
     {
-        return view('components.filter.date-between', [
+        return view('components.dashboard.filter.date-between', [
             'title' => $this->title,
             'key' => $this->filterKey
         ]);

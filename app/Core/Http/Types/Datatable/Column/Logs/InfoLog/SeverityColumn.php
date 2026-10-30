@@ -25,7 +25,7 @@ class SeverityColumn extends Column
          * @var DynamicConfig $model
          */
 
-        return view('datatable.column.logs.info-log.severity-column', [
+        return view('core.admin.telescope.partials.severity-column', [
             'severity' => $model->severity,
             'color' => $model->colorClass
         ])->render();

@@ -17,7 +17,7 @@ class CheckboxFilter extends Filter
 
     public function renderFilter(): string|View|Factory
     {
-        return view('components.filter.check', [
+        return view('components.dashboard.filter.check', [
             'title' => $this->title,
             'key' => $this->filterKey,
         ]);

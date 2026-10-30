@@ -27,7 +27,7 @@ class NumericFilter extends Filter
 
     public function renderFilter(): string|View|Factory
     {
-        return view('components.filter.numeric', [
+        return view('components.dashboard.filter.numeric', [
             'title' => $this->title,
             'key' => $this->filterKey,
             'clause' => $this->clause,

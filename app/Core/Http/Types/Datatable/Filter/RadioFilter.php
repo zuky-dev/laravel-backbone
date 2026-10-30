@@ -26,7 +26,7 @@ class RadioFilter extends Filter
 
     public function renderFilter(): string|View|Factory
     {
-        return view('components.filter.radio', [
+        return view('components.dashboard.filter.radio', [
             'title' => $this->title,
             'key' => $this->filterKey,
             'clause' => $this->clause,
