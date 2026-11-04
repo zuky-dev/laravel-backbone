@@ -4,6 +4,7 @@ namespace App\Core\Traits\Model;
 
 use App\Core\Constants\Admin\Logs\ActivityLogConstants;
 use App\Core\Models\BaseModel;
+use App\Core\Models\Logs\AbstractTelescopeEntry;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
@@ -13,6 +14,13 @@ use Spatie\Activitylog\Support\LogOptions;
 trait LogsActivityTrait
 {
     use LogsActivity;
+
+    public function bootLogsActivityTrait(): void
+    {
+        if ($this instanceof AbstractTelescopeEntry) {
+            $this->disableLogging();
+        }
+    }
 
     public function getActivitylogOptions(): LogOptions
     {

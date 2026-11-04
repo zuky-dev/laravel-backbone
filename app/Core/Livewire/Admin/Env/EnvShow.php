@@ -7,6 +7,7 @@ use Illuminate\View\View;
 use App\Core\Livewire\Admin\Component;
 use Illuminate\Contracts\View\Factory;
 use App\Core\Constants\Admin\EnvConstants;
+use App\Core\Constants\Admin\Logs\ActivityLogConstants;
 use App\Core\Constants\Dashboard\NotificationConstants;
 use App\Core\Traits\Livewire\LivewirePasswordVerificationTrait;
 
@@ -80,7 +81,10 @@ class EnvShow extends Component
 
             $this->ratelimitClear($this->getRatelimitKey());
 
-            \Log::alert('Env viewing unlocked by user: ' . Auth::user()::class . ':' . Auth::id());
+            $this->logActivity(
+                ActivityLogConstants::LOG_AUDIT_LOG_NAME,
+                ActivityLogConstants::LOG_AUDIT_SHOW_ENV_EVENT
+            );
 
             $this->addNotification(
                 NotificationConstants::TYPE_SUCCESS,

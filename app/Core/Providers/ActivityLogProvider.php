@@ -7,7 +7,6 @@ use App\Core\Livewire\Hooks\ExecutionContextLivewireHook;
 use Illuminate\Support\ServiceProvider;
 use App\Core\Services\Git\GitInfoService;
 use App\Core\Support\ExecutionContext;
-use Route;
 use Livewire\Livewire;
 use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Console\Events\CommandFinished;
