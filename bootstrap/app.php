@@ -8,6 +8,7 @@ use App\Core\Http\Middleware\Telescope\TelescopeReferenceUuid;
 use App\Core\Http\Middleware\Telescope\TelescopeUserTrack;
 use App\Core\Constants\Dashboard\NotificationConstants;
 use App\Auth\Http\Middleware\Authenticate;
+use App\Core\Http\Middleware\Support\ExecutionContextMiddleware;
 use App\Core\Initializers\AppModuleRegistrar;
 use Illuminate\Console\Scheduling\Schedule;
 
@@ -35,6 +36,7 @@ $appBuilder = Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->statefulApi();
         $middleware->append(TelescopeReferenceUuid::class);
+        $middleware->append(ExecutionContextMiddleware::class);
 
         $middleware->group('api-admin', [
             'api',

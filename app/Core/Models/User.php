@@ -48,6 +48,11 @@ class User extends AbstractAuthenticatable
         ];
     }
 
+    protected function activityLogExcept(): array
+    {
+        return ['password'];
+    }
+
     public function getDisplayNameAttribute(): string
     {
         if (isset($this->firstName) || isset($this->lastName)) {

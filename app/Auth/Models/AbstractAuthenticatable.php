@@ -2,6 +2,7 @@
 
 namespace App\Auth\Models;
 
+use App\Core\Traits\Model\LogsActivityTrait;
 use App\Core\Traits\ModelTrait;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
@@ -15,6 +16,7 @@ abstract class AbstractAuthenticatable extends Authenticatable implements ModelI
     use Notifiable;
     use HasRoles;
     use HasApiTokens;
+    use LogsActivityTrait;
 
     protected $guarded = ['id'];
 }

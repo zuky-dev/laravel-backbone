@@ -35,4 +35,12 @@ class GitInfoService
     {
         return $this->branch;
     }
+
+    public function getInfo(): array
+    {
+        return [
+            'branch' => $this->branch(),
+            'commit' => $this->commit()
+        ];
+    }
 }
