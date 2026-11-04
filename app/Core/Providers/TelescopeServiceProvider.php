@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Telescope\IncomingEntry;
 use Laravel\Telescope\TelescopeApplicationServiceProvider;
+use Livewire\Livewire;
+use App\Core\Http\Middleware\Telescope\TelescopeUserTrack;
 
 class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
 {
@@ -42,6 +44,10 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
 
             return false;
         });
+
+        Livewire::addPersistentMiddleware([
+            TelescopeUserTrack::class
+        ]);
     }
 
     /**

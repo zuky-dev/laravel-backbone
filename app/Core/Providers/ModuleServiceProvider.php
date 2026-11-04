@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\Providers\Module;
+namespace App\Core\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use App\Core\Initializers\ModuleInitializer;
