@@ -14,13 +14,6 @@ trait LogsActivityTrait
 {
     use LogsActivity;
 
-    public function bootLogsActivityTrait(): void
-    {
-        if ($this instanceof AbstractTelescopeEntry) {
-            $this->disableLogging();
-        }
-    }
-
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()

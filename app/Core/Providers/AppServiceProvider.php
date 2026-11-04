@@ -47,7 +47,9 @@ class AppServiceProvider extends ServiceProvider
 
         $this->registerLiveRouteMacro();
 
-        $this->app->singleton(ExecutionContext::class);
+        $this->app->scoped(ExecutionContext::class);
+
+        Livewire::componentHook(ExecutionContextLivewireHook::class);
     }
 
     /**
@@ -57,12 +59,6 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->setExecutionContext();
         $this->setActivityLogProperties();
-
-        logger()->debug('AppServiceProvider booted');
-
-        Livewire::componentHook(ExecutionContextLivewireHook::class);
-
-        logger()->debug('Livewire hook registered');
     }
 
     private function registerLiveRouteMacro(): void
