@@ -19,6 +19,7 @@ return [
             'info-logs' => 'Systémové správy',
             'request-logs' => 'Záznamy prístupov',
             'schedule-logs' => 'Záznamy schedulera',
+            'activity-logs' => 'Záznamy aktivity',
             'dynamic-config' => 'Konfigurácia',
             'env' => 'Prostredie'
         ]

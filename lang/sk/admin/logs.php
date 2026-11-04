@@ -148,4 +148,11 @@ return [
             ]
         ],
     ],
+    'activity-logs' => [
+        'index' => [
+            'title' => 'Záznamy aktivity',
+            'columns' => [],
+            'filter' => []
+        ],
+    ],
 ];

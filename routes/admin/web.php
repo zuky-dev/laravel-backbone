@@ -1,6 +1,7 @@
 <?php
 
 use App\Auth\Constants\AuthConstants;
+use App\Core\Http\Controllers\Admin\ActivityLogController;
 use App\Core\Http\Controllers\Admin\DynamicConfigController;
 use App\Core\Http\Controllers\Admin\EnvController;
 use App\Core\Http\Controllers\Admin\TelescopeController;
@@ -33,6 +34,8 @@ Route::group([
     Route::get('request-logs/{requestLog}/download', [TelescopeController::class, 'requestLogDownload'])->name('request-log.download');
 
     Route::get('schedule-logs', [TelescopeController::class, 'scheduleLogs'])->name('schedule-log.index');
+
+    Route::get('activity-logs', [ActivityLogController::class, 'index'])->name('activity-log.index');
 });
 
 /**
