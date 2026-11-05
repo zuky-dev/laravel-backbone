@@ -90,7 +90,7 @@ trait ModelTrait
     {
         return array_merge(
             ['class' => $this::class],
-            $this->toArray()
+            parent::toArray()
         );
     }
 

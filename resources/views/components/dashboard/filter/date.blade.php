@@ -1,7 +1,7 @@
 @php
     $clauseText = '';
 
-    if ($clause != \App\Constants\Model\FilterConstants::TYPE_EQUALS) {
+    if ($clause != \App\Core\Constants\Model\FilterConstants::TYPE_EQUALS) {
         $clauseText = __('datatable/filter.clause.' . $clause);
     }
 @endphp

@@ -122,6 +122,9 @@ trait HasFilter
             case FilterConstants::TYPE_IN:
                 $query->whereIn($column, $value);
                 break;
+            case FilterConstants::TYPE_LIKE:
+                $query->where($column, $clause, '%' . $value . '%');
+                break;
             default:
                 if (is_null($value)) {
                     $query->whereNull($column, not: FilterConstants::TYPE_NOT_EQUALS === $clause);

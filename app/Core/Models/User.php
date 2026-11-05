@@ -6,9 +6,12 @@ namespace App\Core\Models;
 
 use App\Auth\Models\AbstractAuthenticatable;
 use App\Core\Constants\Database\DbConstants;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class User extends AbstractAuthenticatable
 {
+    use SoftDeletes;
+
     protected $connection = DbConstants::CONNECTION_MAIN;
 
     /**

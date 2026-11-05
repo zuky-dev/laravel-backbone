@@ -4,6 +4,7 @@ namespace App\Core\Models\Logs;
 
 use App\Core\Constants\Database\DbConstants;
 use App\Core\Constants\Model\SortConstants;
+use App\Core\Traits\Model\HasFilter;
 use App\Core\Traits\Model\HasSort;
 use App\Core\Traits\ModelTrait;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -15,9 +16,19 @@ class Activity extends BaseActivity
 {
     use ModelTrait;
     use HasSort;
+    use HasFilter;
 
     protected $connection = DbConstants::CONNECTION_LOGS;
     protected string $defaultSortDirection = SortConstants::TYPE_DESC;
+
+    protected array $filterable = [
+        'created-at' => 'createdAt',
+        'log-name' => 'logName',
+        'event' => 'event',
+        'causer-id' => 'causerId',
+        'subject-type' => 'subjectType',
+        'subject-id' => 'subjectId'
+    ];
 
     public function projectGit(): Attribute
     {

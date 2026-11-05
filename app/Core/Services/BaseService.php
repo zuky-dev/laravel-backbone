@@ -139,6 +139,7 @@ abstract class BaseService
         array|FilterDto $filter = [],
         ?string $search = null,
         bool $trashed = false,
+        bool $withTrashed = false,
         string|array $with = [],
         ?string $pageName = null,
     ): Collection|LengthAwarePaginator|null {
@@ -160,6 +161,10 @@ abstract class BaseService
 
         if ($trashed && in_array(SoftDeletes::class, $modelTraits)) {
             $query->onlyTrashed();
+        }
+
+        if ($withTrashed && in_array(SoftDeletes::class, $modelTraits)) {
+            $query->withTrashed();
         }
 
         if ($paginate) {

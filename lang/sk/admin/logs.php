@@ -160,7 +160,14 @@ return [
                 'properties' => 'Ďalšie údaje',
                 'created-at' => 'Zaznamenané',
             ],
-            'filter' => []
+            'filter' => [
+                'created-between' => 'Vytvorené medzi',
+                'log-name' => 'Typ',
+                'event' => 'Akcia',
+                'subject-type' => 'Typ modelu',
+                'subject-id' => 'Id modelu',
+                'causer-id' => 'Osoba',
+            ]
         ],
     ],
 ];
