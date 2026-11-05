@@ -36,7 +36,14 @@ $appBuilder = Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->statefulApi();
         $middleware->append(TelescopeReferenceUuid::class);
-        $middleware->append(ExecutionContextMiddleware::class);
+
+        $middleware->web(append: [
+            ExecutionContextMiddleware::class,
+        ]);
+
+        $middleware->api(append: [
+            ExecutionContextMiddleware::class,
+        ]);
 
         $middleware->group('api-admin', [
             'api',

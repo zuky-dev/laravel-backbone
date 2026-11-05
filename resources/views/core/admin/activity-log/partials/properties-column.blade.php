@@ -8,7 +8,7 @@
                 <i class="bi bi-activity"></i>
             @break
 
-            @case(App\Core\Constants\Admin\Logs\ExecutionContextConstants::TYPE_LIVEWIRE)
+            @case(App\Core\Constants\Admin\Logs\ExecutionContextConstants::TYPE_CONTROLLER)
                 <i class="bi bi-person-lines-fill"></i>
             @break
 
