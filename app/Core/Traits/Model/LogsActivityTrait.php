@@ -27,6 +27,7 @@ trait LogsActivityTrait
         return LogOptions::defaults()
             ->logOnly($this->activityLogOnly())
             ->logOnlyDirty()
+            ->dontLogEmptyChanges()
             ->useLogName($this->getLogName())
             ->setDescriptionForEvent(fn(string $eventName) => $eventName);
     }

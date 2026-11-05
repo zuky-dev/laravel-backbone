@@ -2,7 +2,7 @@
 
 namespace App\Core\Traits\General;
 
-use Illuminate\Support\Facades\Auth;
+use App\Core\Services\Logs\ActivityLogService;
 
 trait ActivityLogTrait
 {
@@ -13,17 +13,12 @@ trait ActivityLogTrait
         ?string $description = null,
         ?array $properties = []
     ): void {
-        $user = Auth::user();
-
-        $activity = activity($logName)
-            ->causedBy($user)
-            ->event($event)
-            ->withProperties($properties);
-
-        if (!is_null($model)) {
-            $activity = $activity->performedOn($model);
-        }
-
-        $activity->log($description ?? $event);
+        ActivityLogService::log(
+            $logName,
+            $event,
+            $model,
+            $description,
+            $properties
+        );
     }
 }

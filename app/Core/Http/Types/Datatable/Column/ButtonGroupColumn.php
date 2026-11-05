@@ -5,6 +5,7 @@ namespace App\Core\Http\Types\Datatable\Column;
 use App\Core\Http\Types\Datatable\Column\Partials\Button;
 use App\Auth\Models\AbstractAuthenticatable;
 use App\Core\Models\AbstractModel;
+use App\Core\Models\Logs\Activity;
 
 class ButtonGroupColumn extends Column
 {
@@ -25,7 +26,7 @@ class ButtonGroupColumn extends Column
         return new self($title, $buttons, $classes);
     }
 
-    public function render(AbstractModel|AbstractAuthenticatable $model): string
+    public function render(AbstractModel|AbstractAuthenticatable|Activity $model): string
     {
         $buttons = '';
         foreach ($this->buttons as $button) {

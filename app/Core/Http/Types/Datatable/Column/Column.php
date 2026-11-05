@@ -4,6 +4,7 @@ namespace App\Core\Http\Types\Datatable\Column;
 
 use App\Auth\Models\AbstractAuthenticatable;
 use App\Core\Models\AbstractModel;
+use App\Core\Models\Logs\Activity;
 
 abstract class Column
 {
@@ -55,5 +56,5 @@ abstract class Column
         return $this->sortName;
     }
 
-    abstract public function render(AbstractModel|AbstractAuthenticatable $model): string;
+    abstract public function render(AbstractModel|AbstractAuthenticatable|Activity $model): string;
 }

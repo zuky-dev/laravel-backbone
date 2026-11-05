@@ -151,7 +151,15 @@ return [
     'activity-logs' => [
         'index' => [
             'title' => 'Záznamy aktivity',
-            'columns' => [],
+            'columns' => [
+                'log-name' => 'Typ',
+                'subject' => 'Model',
+                'event' => 'Akcia',
+                'causer' => 'Osoba',
+                'changes' => 'Zmeny',
+                'properties' => 'Ďalšie údaje',
+                'created-at' => 'Zaznamenané',
+            ],
             'filter' => []
         ],
     ],

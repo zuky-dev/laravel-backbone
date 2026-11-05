@@ -5,6 +5,7 @@ namespace App\Core\Http\Types\Datatable\Column;
 use Str;
 use App\Core\Models\AbstractModel;
 use App\Auth\Models\AbstractAuthenticatable;
+use App\Core\Models\Logs\Activity;
 
 class TextColumn extends Column
 {
@@ -19,7 +20,7 @@ class TextColumn extends Column
         return new self($title, $field, $length);
     }
 
-    public function render(AbstractModel|AbstractAuthenticatable $model): string
+    public function render(AbstractModel|AbstractAuthenticatable|Activity $model): string
     {
         return Str::limit($model->{$this->field} ?? '', $this->length);
     }

@@ -161,7 +161,7 @@
                     @foreach ($items as $item)
                         <tr>
                             @foreach ($columns as $column)
-                                <td>
+                                <td class="align-top">
                                     <div class="d-flex justify-content-{{ $column->getPosition() }}">
                                         {!! $column->render($item) !!}
                                     </div>

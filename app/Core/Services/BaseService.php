@@ -9,11 +9,11 @@ use App\Core\Traits\Model\HasSort;
 use App\Core\Traits\Model\HasFilter;
 use App\Core\Traits\Model\HasSearch;
 use App\Auth\Models\AbstractAuthenticatable;
+use App\Core\Models\Logs\Activity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Pagination\LengthAwarePaginator;
-use App\Core\Models\Logs\Telescope\AbstractTelescopeEntry;
 
 /**
  * @template TModel of AbstractModel|AbstractAuthenticatable
@@ -63,10 +63,10 @@ abstract class BaseService
     /**
      * @var TModel $model
      */
-    protected AbstractModel|AbstractAuthenticatable|AbstractTelescopeEntry $model;
+    protected AbstractModel|AbstractAuthenticatable|Activity $model;
 
     public function __construct(
-        AbstractModel|AbstractAuthenticatable|AbstractTelescopeEntry $model
+        AbstractModel|AbstractAuthenticatable|Activity $model
     ) {
         $this->model = $model;
 
@@ -103,7 +103,7 @@ abstract class BaseService
      */
     protected function executeMethods(
         string $methodArrayName,
-        AbstractModel|AbstractAuthenticatable|AbstractTelescopeEntry|null $model,
+        AbstractModel|AbstractAuthenticatable|Activity|null $model,
         ?array $data = null
     ): void {
         if (!is_null($model) && in_array($methodArrayName, self::METHOD_TYPES)) {
@@ -194,9 +194,9 @@ abstract class BaseService
      * @return TModel|null
      */
     public function update(
-        AbstractModel|AbstractAuthenticatable|AbstractTelescopeEntry|null $model,
+        AbstractModel|AbstractAuthenticatable|Activity|null $model,
         array $data
-    ): AbstractModel|AbstractAuthenticatable|AbstractTelescopeEntry|null {
+    ): AbstractModel|AbstractAuthenticatable|Activity|null {
         if (is_null($model)) {
             return null;
         }
@@ -210,7 +210,7 @@ abstract class BaseService
     /**
      * @param TModel|null $model
      */
-    public function delete(AbstractModel|AbstractAuthenticatable|AbstractTelescopeEntry|null $model): ?bool
+    public function delete(AbstractModel|AbstractAuthenticatable|Activity|null $model): ?bool
     {
         if (is_null($model)) {
             return $model;
@@ -234,8 +234,8 @@ abstract class BaseService
      * @return TModel|null
      */
     public function renew(
-        AbstractModel|AbstractAuthenticatable|AbstractTelescopeEntry|null $model
-    ): AbstractModel|AbstractAuthenticatable|AbstractTelescopeEntry|null {
+        AbstractModel|AbstractAuthenticatable|Activity|null $model
+    ): AbstractModel|AbstractAuthenticatable|Activity|null {
         if (is_null($model) || !is_a($model, SoftDeletes::class)) {
             return $model;
         }

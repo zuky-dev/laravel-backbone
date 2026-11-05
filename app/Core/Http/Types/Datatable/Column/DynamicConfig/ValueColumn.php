@@ -6,6 +6,7 @@ use App\Core\Models\AbstractModel;
 use App\Auth\Models\AbstractAuthenticatable;
 use App\Core\Models\DynamicConfig;
 use App\Core\Http\Types\Datatable\Column\Column;
+use App\Core\Models\Logs\Activity;
 
 class ValueColumn extends Column
 {
@@ -19,7 +20,7 @@ class ValueColumn extends Column
         return new self($title, $field);
     }
 
-    public function render(AbstractModel|AbstractAuthenticatable $model): string
+    public function render(AbstractModel|AbstractAuthenticatable|Activity $model): string
     {
         /**
          * @var DynamicConfig $model
