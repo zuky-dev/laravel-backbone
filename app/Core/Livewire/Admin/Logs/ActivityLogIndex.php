@@ -89,7 +89,7 @@ class ActivityLogIndex extends Component
                 TextColumn::make(
                     __('admin/logs.activity-logs.index.columns.created-at'),
                     'createdAt'
-                ),
+                )->sortable('created-at'),
             ],
             'filters' => [
                 SelectFilter::make(

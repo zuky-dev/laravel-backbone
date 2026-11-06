@@ -21,6 +21,10 @@ class Activity extends BaseActivity
     protected $connection = DbConstants::CONNECTION_LOGS;
     protected string $defaultSortDirection = SortConstants::TYPE_DESC;
 
+    protected array $sortable = [
+        'created-at' => 'createdAt'
+    ];
+
     protected array $filterable = [
         'created-at' => 'createdAt',
         'log-name' => 'logName',
