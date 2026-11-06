@@ -20,12 +20,12 @@ class ActivityLogGlance extends Component
 
     private ActivityLogService $activityLogService;
 
-    public ?string $modelClass;
-    public ?string $modelId;
-    public ?string $logName;
-    public ?string $logEvent;
-    public bool $showModelId;
-    public bool $showChanges;
+    public ?string $modelClass = null;
+    public ?string $modelId = null;
+    public ?string $logName = null;
+    public ?string $logEvent = null;
+    public bool $showModelId = true;
+    public bool $showChanges = true;
 
     public function __construct()
     {
