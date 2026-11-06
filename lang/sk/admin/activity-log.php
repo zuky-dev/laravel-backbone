@@ -22,6 +22,15 @@ return [
             'deleted' => 'Záznam označený ako vymazaný',
             'restored' => 'Obnovenie záznamu',
             'force-deleted' => 'Vymazanie zázmamu',
+        ],
+        'description' => [
+            ActivityLogConstants::LOG_AUDIT_DOWNLOAD_LOG => ':name si stiahol log :id',
+            ActivityLogConstants::LOG_AUDIT_SHOW_ENV_EVENT => ':name si nechal zobraziť .ENV premenné',
+            'created' => ':name vyvoril nový záznam',
+            'updated' => ':name upravil záznam',
+            'deleted' => ':name označil záznam za vymazaný',
+            'restored' => ':name obnovil záznam',
+            'force-deleted' => ':name vymazal záznam natrvalo',
         ]
     ],
     'models' => [

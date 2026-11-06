@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'unknown' => 'Neznámy používateľ',
     'profile' => [
         'titleBefore' => 'Titul pred',
         'titleAfter' => 'Titul za',

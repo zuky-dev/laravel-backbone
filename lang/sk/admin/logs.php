@@ -155,6 +155,7 @@ return [
                 'log-name' => 'Typ',
                 'subject' => 'Model',
                 'event' => 'Akcia',
+                'description' => 'Popis',
                 'causer' => 'Osoba',
                 'changes' => 'Zmeny',
                 'properties' => 'Ďalšie údaje',

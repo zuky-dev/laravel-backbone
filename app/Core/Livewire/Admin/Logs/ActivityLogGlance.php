@@ -13,6 +13,7 @@ use App\Core\Http\Types\Datatable\Column\TextColumn;
 use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\ActivityLogTranslateColumn;
 use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\AttributeChangesColumn;
 use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\CauserColumn;
+use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\DescriptionColumn;
 use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\PropertiesColumn;
 use App\Core\Services\Logs\ActivityLogService;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -153,15 +154,10 @@ class ActivityLogGlance extends Component
                     )
                 ] : [],
             [
-                // TODO: tieto spolocne ako DescriptionColumn
-                ActivityLogTranslateColumn::make(
-                    __('admin/logs.activity-logs.index.columns.event'),
+                DescriptionColumn::make(
+                    __('admin/logs.activity-logs.index.columns.description'),
                     'event',
-                ),
-                CauserColumn::make(
-                    __('admin/logs.activity-logs.index.columns.causer'),
-                    'causer_id',
-                ),
+                )
             ],
             $this->showChanges ?
                 [
