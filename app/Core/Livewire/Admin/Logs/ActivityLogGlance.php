@@ -4,17 +4,13 @@ namespace App\Core\Livewire\Admin\Logs;
 
 use App\Core\Constants\Admin\Logs\ActivityLogConstants;
 use App\Core\Dto\FilterDto;
-use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\SubjectColumn;
 use Illuminate\View\View;
 use App\Core\Livewire\Admin\Component;
 use App\Core\Traits\Livewire\WithDatatable;
 use Illuminate\Contracts\View\Factory;
 use App\Core\Http\Types\Datatable\Column\TextColumn;
-use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\ActivityLogTranslateColumn;
 use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\AttributeChangesColumn;
-use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\CauserColumn;
 use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\DescriptionColumn;
-use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\PropertiesColumn;
 use App\Core\Services\Logs\ActivityLogService;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -70,7 +66,7 @@ class ActivityLogGlance extends Component
 
     public function render(): Factory | View
     {
-        return view('livewire.core.admin.logs.activity-log-index', [
+        return view('livewire.core.admin.logs.activity-log-glance', [
             'models' => $this->getModels(),
             'columns' => $this->buildColumns(),
             'filters' => []

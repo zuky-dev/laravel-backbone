@@ -170,5 +170,8 @@ return [
                 'causer-id' => 'Osoba',
             ]
         ],
+        'glance' => [
+            'title' => 'Aktivita'
+        ]
     ],
 ];

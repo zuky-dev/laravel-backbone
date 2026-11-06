@@ -43,7 +43,7 @@ class ExceptionLogIndex extends Component
             $this->exceptionService,
         );
 
-        return view('livewire.core.admin.logs.info-log-index', [
+        return view('livewire.core.admin.logs.exception-log-index', [
             'models' => $models,
             'columns' => [
                 TextColumn::make(

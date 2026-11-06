@@ -37,7 +37,8 @@
         );
     }
 
-    // dd($filtersJson);
+    $title = $title ?? null;
+    $titleElement = $titleElement ?? 'h1';
 
 @endphp
 
@@ -46,27 +47,31 @@
     id="{{ $tableName }}"
 >
     <div class="card-body">
-        @if ($search || $filter)
+        @if ($search || $filter || $title)
             <div class="pb-4">
                 <div class="row justify-content-between align-items-start">
                     <div class="col-6">
-                        @if ($filter)
-                            <button
-                                class="btn btn-lg btn-outline-secondary"
-                                data-bs-toggle="collapse"
-                                data-bs-target="#{{ $collapseId }}"
-                                type="button"
-                                aria-expanded="false"
-                            >
-                                <i class="bi bi-funnel"></i>
-                                {{ __('datatable/filter.title') }}
-                            </button>
+                        @if (!is_null($title))
+                            <{{ $titleElement }}>{{ $title }}</{{ $titleElement }}>
                         @endif
                     </div>
                     <div class="col-6">
-                        @if ($search)
-                            <div class="d-flex justify-content-end">
-                                <div>
+                        <div class="d-flex justify-content-end">
+
+                            @if ($filter)
+                                <button
+                                    class="btn btn-lg btn-outline-secondary"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#{{ $collapseId }}"
+                                    type="button"
+                                    aria-expanded="false"
+                                >
+                                    <i class="bi bi-funnel"></i>
+                                    {{ __('datatable/filter.title') }}
+                                </button>
+                            @endif
+                            @if ($search)
+                                <div class="ms-2">
                                     <div class="input-group input-group-lg">
                                         <span class="input-group-text">
                                             <i class="bi bi-search"></i>
@@ -78,9 +83,8 @@
                                             wire:model.live.debounce.250ms="{{ $searchName }}"
                                         >
                                     </div>
-                                </div>
-                            </div>
-                        @endif
+                            @endif
+                        </div>
                     </div>
                 </div>
                 @if ($filter)

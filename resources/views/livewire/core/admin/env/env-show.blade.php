@@ -1,7 +1,7 @@
 <div>
-    <h1>{{ __('admin/developer.env.show.title') }}</h1>
     <div class="card">
         <div class="card-body">
+            <h1>{{ __('admin/developer.env.show.title') }}</h1>
             @switch(true)
                 @case($lockedOut)
                     <div>
