@@ -1,5 +1,6 @@
 <div>
     <x-dashboard.cards.datatable
+        name="activity"
         :items="$models"
         :columns="$columns"
         :search="false"

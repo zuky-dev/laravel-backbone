@@ -30,7 +30,7 @@ class ActivityLogGlance extends Component
     public function __construct()
     {
         $this->initDatatables(
-            /**TODO: opravit withSearch aby slo zadat 'activity' */
+            'activity'
         );
     }
 
