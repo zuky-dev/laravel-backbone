@@ -16,4 +16,10 @@ final class ActivityLogConstants
 
     public const LOG_AUDIT_SHOW_ENV_EVENT = 'show-env';
     public const LOG_AUDIT_DOWNLOAD_LOG = 'download-log';
+
+    public const IGNORE_CHANGES_DISPLAY_ON_EVENTS = [
+        'deleted',
+        'force-deleted',
+        'restored'
+    ];
 }

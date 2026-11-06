@@ -17,7 +17,11 @@ return [
         'event' => [
             ActivityLogConstants::LOG_AUDIT_DOWNLOAD_LOG => 'Stiahnutie logu',
             ActivityLogConstants::LOG_AUDIT_SHOW_ENV_EVENT => 'Zobrazenie env',
-            'updated' => 'Úprava modelu',
+            'created' => 'Vytvorenie záznamu',
+            'updated' => 'Úprava záznamu',
+            'deleted' => 'Záznam označený ako vymazaný',
+            'restored' => 'Obnovenie záznamu',
+            'force-deleted' => 'Vymazanie zázmamu',
         ]
     ],
     'models' => [
@@ -42,11 +46,13 @@ return [
         User::class => [
             'title' => 'Používateľ',
             'values' => [
+                'account' => 'Účet',
                 'email' => 'E-mail',
                 'title_before' => 'Titul pred',
                 'first_name' => 'Meno',
                 'last_name' => 'Priezvisko',
                 'title_after' => 'Titul za',
+                'email_verified_at' => 'Autentifikovanie mailu'
             ]
         ],
     ]

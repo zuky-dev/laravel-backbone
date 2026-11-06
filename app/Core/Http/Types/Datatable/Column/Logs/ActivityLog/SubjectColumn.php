@@ -25,7 +25,7 @@ class SubjectColumn extends Column
          * @var Activity $model
          */
 
-        return !is_null($model->subject) ?
+        return !is_null($model->subject_type) && !is_null($model->subject_id) ?
             __('admin/activity-log.models.' . $model->subject_type . '.title') . ': ' . $model->subject_id :
             '';
     }

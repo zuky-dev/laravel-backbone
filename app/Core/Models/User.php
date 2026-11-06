@@ -26,6 +26,7 @@ class User extends AbstractAuthenticatable
         'title_before',
         'title_after',
         'email',
+        'password'
     ];
 
     /**
@@ -53,7 +54,10 @@ class User extends AbstractAuthenticatable
 
     protected function activityLogExcept(): array
     {
-        return ['password'];
+        return [
+            'password',
+            'remember_token',
+        ];
     }
 
     public function getDisplayNameAttribute(): string

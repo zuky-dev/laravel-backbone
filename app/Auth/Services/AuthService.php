@@ -9,7 +9,7 @@ use App\Core\Models\User;
 class AuthService
 {
     public function __construct(
-        User $model
+        private User $model
     ) {}
 
     public function attemptToAuth(string $email, string $password, bool $remember = false): bool

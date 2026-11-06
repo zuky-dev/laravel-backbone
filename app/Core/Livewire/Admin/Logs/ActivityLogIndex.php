@@ -15,7 +15,6 @@ use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\CauserColumn;
 use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\PropertiesColumn;
 use App\Core\Http\Types\Datatable\Filter\DateBetweenFilter;
 use App\Core\Http\Types\Datatable\Filter\InputFilter;
-use App\Core\Http\Types\Datatable\Filter\MultiSelectFilter;
 use App\Core\Http\Types\Datatable\Filter\SelectFilter;
 use App\Core\Models\User;
 use App\Core\Services\Logs\ActivityLogService;

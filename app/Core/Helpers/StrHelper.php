@@ -30,6 +30,10 @@ class StrHelper
             return '<span><pre>' . json_encode($value, JSON_PRETTY_PRINT) . '</pre></span>';
         }
 
+        if (is_null($value)) {
+            return '<i class="bi bi-x-square-fill"></i>';
+        }
+
         return strval($value);
     }
 

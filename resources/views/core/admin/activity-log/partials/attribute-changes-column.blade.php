@@ -1,15 +1,29 @@
 @php
     // $subject_type;
     // $attribute_changes;
+    // $event;
 
     $changes = [];
 
-    if (!is_null($attribute_changes) && $attribute_changes->isNotEmpty()) {
-        foreach ($attribute_changes['old'] as $key => $value) {
-            $changes[$key] = [
-                'from' => $value,
-                'to' => $attribute_changes['attributes'][$key],
-            ];
+    if (
+        !is_null($attribute_changes) &&
+        $attribute_changes->isNotEmpty() &&
+        !in_array($event, \App\Core\Constants\Admin\Logs\ActivityLogConstants::IGNORE_CHANGES_DISPLAY_ON_EVENTS)
+    ) {
+        if (isset($attribute_changes['old'])) {
+            foreach ($attribute_changes['old'] as $key => $value) {
+                $changes[$key] = [
+                    'from' => $value,
+                    'to' => $attribute_changes['attributes'][$key] ?? null,
+                ];
+            }
+        } elseif (isset($attribute_changes['attributes'])) {
+            foreach ($attribute_changes['attributes'] as $key => $value) {
+                $changes[$key] = [
+                    'from' => $attribute_changes['old'][$key] ?? null,
+                    'to' => $value,
+                ];
+            }
         }
     }
 

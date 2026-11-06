@@ -26,6 +26,7 @@ class AttributeChangesColumn extends Column
          */
 
         return view('core.admin.activity-log.partials.attribute-changes-column', [
+            'event' => $model->event,
             'subject_type' => $model->subject_type,
             'id' => $model->id,
             'attribute_changes' => $model->attribute_changes,
