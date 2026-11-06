@@ -142,6 +142,7 @@ abstract class BaseService
         bool $withTrashed = false,
         string|array $with = [],
         ?string $pageName = null,
+        ?int $pageSize = null
     ): Collection|LengthAwarePaginator|null {
         $query = $this->model->with($with);
 
@@ -173,7 +174,7 @@ abstract class BaseService
              * @var LengthAwarePaginator<TModel> $paginatedResult
              */
             $paginatedResult = $query->paginate(
-                config('paginator.defaultResults'),
+                $pageSize ?? config('paginator.defaultResults'),
                 pageName: $pageName ?? 'page'
             )->withQueryString();
 

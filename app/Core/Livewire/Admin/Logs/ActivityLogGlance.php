@@ -100,7 +100,8 @@ class ActivityLogGlance extends Component
             search: null,
             filter: $this->buildFilter(),
             paginate: true,
-            pageName: $this->getPageName('activity')
+            pageName: $this->getPageName('activity'),
+            pageSize: 5
         );
     }
 
