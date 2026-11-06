@@ -22,7 +22,7 @@ class InputFilter extends Filter
             $clauseText = $this->clauseTranslation();
         }
 
-        return $this->title . ': ' . $clauseText . ' ' . ($this->value?->format('d.m.Y') ?? 'N\A');
+        return $this->title . ': ' . $clauseText . ' ' . ($this->value ?? 'N\A');
     }
 
     public function renderFilter(): string|View|Factory

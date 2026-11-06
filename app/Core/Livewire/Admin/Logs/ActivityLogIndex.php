@@ -2,7 +2,7 @@
 
 namespace App\Core\Livewire\Admin\Logs;
 
-use App\Core\Constants\Admin\Logs\ActivityLogConstants;
+use App\Core\Constants\Model\FilterConstants;
 use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\SubjectColumn;
 use Illuminate\View\View;
 use App\Core\Livewire\Admin\Component;
@@ -111,9 +111,10 @@ class ActivityLogIndex extends Component
                     mapping: $this->getSubjectTypeMap()
                 ),
                 InputFilter::make(
-                    __('admin/logs.activity-logs.index.filter.subject-type'),
-                    'subject-type',
-                    $this->getFilterDto('subject-type')
+                    __('admin/logs.activity-logs.index.filter.subject-id'),
+                    'subject-id',
+                    $this->getFilterDto('subject-id'),
+                    FilterConstants::TYPE_LIKE
                 ),
                 SelectFilter::make(
                     __('admin/logs.activity-logs.index.filter.causer-id'),

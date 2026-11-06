@@ -115,6 +115,19 @@ trait HasFilter
     ): void {
         $column = Str::snake($column);
 
+        if (
+            !in_array($clause, [
+                FilterConstants::TYPE_BETWEEN,
+                FilterConstants::TYPE_IN
+            ]) &&
+            (
+                (is_array($value) && $value[0] == '') ||
+                (is_string($value) && $value == '')
+            )
+        ) {
+            return;
+        }
+
         switch ($clause) {
             case FilterConstants::TYPE_BETWEEN:
                 $query->whereBetween($column, $value);
@@ -123,7 +136,11 @@ trait HasFilter
                 $query->whereIn($column, $value);
                 break;
             case FilterConstants::TYPE_LIKE:
-                $query->where($column, $clause, '%' . $value . '%');
+                if (is_array($value)) {
+                    $query->where($column, $clause, '%' . $value[0] . '%');
+                } else {
+                    $query->where($column, $clause, '%' . $value . '%');
+                }
                 break;
             default:
                 if (is_null($value)) {
