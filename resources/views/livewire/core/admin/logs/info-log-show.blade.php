@@ -19,10 +19,8 @@
             </div>
             <div class="col-2 d-flex flex-column align-items-end">
                 <a
-                    href="{{ route('admin.logs.info-log.download', $infoLog->uuid) }}"
+                    wire:click="download"
                     class="btn btn-info"
-                    target="_blank"
-                    download
                 >
                     <i class="bi bi-file-earmark-arrow-down-fill me-2"></i>
                     {{ __('admin/logs.info-logs.show.download') }}

@@ -83,6 +83,7 @@
                                             wire:model.live.debounce.250ms="{{ $searchName }}"
                                         >
                                     </div>
+                                </div>
                             @endif
                         </div>
                     </div>

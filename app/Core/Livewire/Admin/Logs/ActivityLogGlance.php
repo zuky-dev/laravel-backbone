@@ -13,6 +13,7 @@ use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\AttributeChangesColumn
 use App\Core\Http\Types\Datatable\Column\Logs\ActivityLog\DescriptionColumn;
 use App\Core\Services\Logs\ActivityLogService;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Livewire\Attributes\On;
 
 class ActivityLogGlance extends Component
 {
@@ -71,6 +72,12 @@ class ActivityLogGlance extends Component
             'columns' => $this->buildColumns(),
             'filters' => []
         ]);
+    }
+
+    #[On('activity-log-updated')]
+    public function refreshActivities(): void
+    {
+        // Trigger re-render
     }
 
     private function setColumnDisplay(): void

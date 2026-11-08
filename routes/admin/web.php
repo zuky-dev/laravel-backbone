@@ -25,16 +25,9 @@ Route::group([
     'as' => 'logs.'
 ], function () {
     Route::get('exception-logs', [TelescopeController::class, 'exceptionLogs'])->name('exception-log.index');
-    Route::get('exceptions-logs/{exceptionLog}/download', [TelescopeController::class, 'exceptionLogDownload'])->name('exception-log.download');
-
     Route::get('info-logs', [TelescopeController::class, 'infoLogs'])->name('info-log.index');
-    Route::get('info-logs/{infoLog}/download', [TelescopeController::class, 'infoLogDownload'])->name('info-log.download');
-
     Route::get('request-logs', [TelescopeController::class, 'requestLogs'])->name('request-log.index');
-    Route::get('request-logs/{requestLog}/download', [TelescopeController::class, 'requestLogDownload'])->name('request-log.download');
-
     Route::get('schedule-logs', [TelescopeController::class, 'scheduleLogs'])->name('schedule-log.index');
-
     Route::get('activity-logs', [ActivityLogController::class, 'index'])->name('activity-log.index');
 });
 

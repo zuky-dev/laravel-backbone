@@ -12,15 +12,14 @@
                 </div>
             </div>
             <div class="col-2 d-flex flex-column align-items-end">
-                <a
-                    href="{{ route('admin.logs.exception-log.download', $exceptionLog->uuid) }}"
+                <button
+                    type="button"
+                    wire:click="download"
                     class="btn btn-info"
-                    target="_blank"
-                    download
                 >
                     <i class="bi bi-file-earmark-arrow-down-fill me-2"></i>
                     {{ __('admin/logs.exceptions.show.download') }}
-                </a>
+                </button>
             </div>
 
             <div class="nav d-flex mb-2 mt-5">
