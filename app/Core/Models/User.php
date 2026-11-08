@@ -26,7 +26,7 @@ class User extends AbstractAuthenticatable
         'title_before',
         'title_after',
         'email',
-        'password'
+        // 'password'
     ];
 
     /**

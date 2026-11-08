@@ -51,7 +51,7 @@ class UserService extends BaseService
 
     protected function setPassword(User $model, array $data): void
     {
-        if ($data['password']) {
+        if (array_key_exists('password', $data) && !is_null($data['password'])) {
             $model->password = Hash::make($data['password']);
             $model->save();
         }

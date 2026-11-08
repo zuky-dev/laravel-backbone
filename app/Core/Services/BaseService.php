@@ -21,10 +21,22 @@ use Illuminate\Pagination\LengthAwarePaginator;
 abstract class BaseService
 {
     /**
+     * @var string[] $beforeCreateMethods
+     */
+    protected static array $beforeCreateMethods = [];
+    public const BEFORE_CREATE_METHODS = 'beforeCreateMethods';
+
+    /**
      * @var string[] $createMethods
      */
     protected static array $createMethods = [];
     public const CREATE_METHODS = 'createMethods';
+
+    /**
+     * @var string[] $beforeUpdateMethods
+     */
+    protected static array $beforeUpdateMethods = [];
+    public const BEFORE_UPDATE_METHODS = 'beforeUpdateMethods';
 
     /**
      * @var string[] $updateMethods
@@ -104,9 +116,13 @@ abstract class BaseService
     protected function executeMethods(
         string $methodArrayName,
         AbstractModel|AbstractAuthenticatable|Activity|null $model,
-        ?array $data = null
+        ?array $data = null,
+        bool $modelCanBeNull = false
     ): void {
-        if (!is_null($model) && in_array($methodArrayName, self::METHOD_TYPES)) {
+        if (
+            (!is_null($model) || $modelCanBeNull) &&
+            in_array($methodArrayName, self::METHOD_TYPES)
+        ) {
             foreach (self::${$methodArrayName} as $method) {
                 $this->{$method}($model, $data);
             }
@@ -189,6 +205,7 @@ abstract class BaseService
      */
     public function create(array $data): Model
     {
+        $this->executeMethods(self::BEFORE_CREATE_METHODS, null, $data, true);
         $model = $this->model->create($data);
         $this->executeMethods(self::CREATE_METHODS, $model, $data);
 
@@ -207,6 +224,7 @@ abstract class BaseService
             return null;
         }
 
+        $this->executeMethods(self::BEFORE_UPDATE_METHODS, $model, $data, true);
         $model->update($data);
         $this->executeMethods(self::UPDATE_METHODS, $model, $data);
 
