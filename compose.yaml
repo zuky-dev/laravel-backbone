@@ -49,7 +49,8 @@ services:
       - vendor:/var/www/html/vendor:ro # rovnaký vendor ako app (Tailwind skenuje napr. views z vendor/livewire)
 
   # Zachytáva všetky odoslané e-maily, UI na http://localhost:MAILPIT_PORT
-  # Laravel posiela na mailpit:1025 vnútri siete, SMTP port preto netreba vystavovať.
+  # Laravel v tomto compose posiela na mailpit:1025 vnútri siete. SMTP je vystavené aj na
+  # localhost:MAILPIT_SMTP_PORT pre aplikácie mimo Dockeru (napr. php artisan serve na Windows).
   mailpit:
     image: axllent/mailpit:latest
     restart: unless-stopped
@@ -59,6 +60,7 @@ services:
       MP_SMTP_AUTH_ALLOW_INSECURE: 1
     ports:
       - "${MAILPIT_PORT:-8026}:8025"
+      - "${MAILPIT_SMTP_PORT:-1026}:1025"
 
 volumes:
   vendor:
