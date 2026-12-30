@@ -3,6 +3,11 @@
 use App\Auth\Constants\AuthConstants;
 
 return [
+    // Keys used by Laravel itself
+    'failed' => 'Vaše prihlasovacie údaje nie sú správne.',
+    'password' => 'Zadané heslo nie je správne.',
+    'throttle' => 'Príliš veľa pokusov o prihlásenie. Skúste to znova o :seconds s.',
+
     'rules' => [
         'email' => [
             'required' => 'Email musí byť vyplnený',

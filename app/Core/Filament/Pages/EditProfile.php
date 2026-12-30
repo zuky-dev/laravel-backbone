@@ -48,7 +48,7 @@ class EditProfile extends BaseEditProfile
         return $schema
             ->inlineLabel(false)
             ->components([
-                Section::make(__('dashboard.navbar.profile'))
+                Section::make(__('admin/user.profile.title'))
                     ->footerActions($this->getFormActions())
                     ->schema([
                         Group::make([

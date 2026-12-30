@@ -3,6 +3,7 @@
 return [
     'unknown' => 'Neznámy používateľ',
     'profile' => [
+        'title' => 'Môj profil',
         'fullName' => 'Celé meno',
         'titleBefore' => 'Titul pred',
         'titleAfter' => 'Titul za',
@@ -38,6 +39,22 @@ return [
         ]
     ],
     'index' => [
-        'title' => 'Používatelia'
-    ]
+        'title' => 'Používatelia',
+        'columns' => [
+            'email-verified-at' => 'E-mail overený',
+            'created-at' => 'Vytvorený',
+            'updated-at' => 'Upravený',
+            'deleted-at' => 'Zmazaný',
+        ],
+    ],
+    'show' => [
+        'title' => 'Používateľ',
+    ],
+    'create' => [
+        'title' => 'Nový používateľ',
+    ],
+    'edit' => [
+        'title' => 'Úprava používateľa',
+        'password-hint' => 'Ak heslo nechcete meniť, nechajte pole prázdne',
+    ],
 ];

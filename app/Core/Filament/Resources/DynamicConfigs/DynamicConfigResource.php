@@ -2,6 +2,7 @@
 
 namespace App\Core\Filament\Resources\DynamicConfigs;
 
+use App\Auth\Constants\AuthConstants;
 use App\Core\Enums\Admin\NavigationGroupsEnum;
 use App\Core\Filament\Resources\DynamicConfigs\Pages\CreateDynamicConfig;
 use App\Core\Filament\Resources\DynamicConfigs\Pages\EditDynamicConfig;
@@ -27,6 +28,11 @@ class DynamicConfigResource extends Resource
     protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $recordTitleAttribute = 'name';
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can(AuthConstants::CAN_SUPERADMIN) ?? false;
+    }
 
     public static function form(Schema $schema): Schema
     {

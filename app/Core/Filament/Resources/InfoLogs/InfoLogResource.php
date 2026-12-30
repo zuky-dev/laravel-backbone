@@ -2,6 +2,7 @@
 
 namespace App\Core\Filament\Resources\InfoLogs;
 
+use App\Auth\Constants\AuthConstants;
 use App\Core\Enums\Admin\NavigationGroupsEnum;
 use App\Core\Filament\Resources\InfoLogs\Pages\ListInfoLogs;
 use App\Core\Filament\Resources\InfoLogs\Pages\ViewInfoLog;
@@ -26,6 +27,11 @@ class InfoLogResource extends Resource
     protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $recordTitleAttribute = 'uuid';
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can(AuthConstants::CAN_LOGWATCH) ?? false;
+    }
 
     public static function infolist(Schema $schema): Schema
     {

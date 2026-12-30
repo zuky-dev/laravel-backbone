@@ -4,7 +4,7 @@
 >
     {{ $label }}
     <strong class="text-danger-600 dark:text-danger-400">
-        <x-dashboard.general.timer
+        <x-general.timer
             :format="$format"
             :to="$to"
             on-expire="() => $wire.lock()"

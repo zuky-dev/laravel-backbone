@@ -1,0 +1,16 @@
+{
+    "(and :count more error)": "(a ešte :count chyba)",
+    "(and :count more errors)": "(počet ďalších chýb: :count)",
+    "Forbidden": "Prístup zamietnutý",
+    "Not Found": "Stránka sa nenašla",
+    "Page Expired": "Platnosť stránky vypršala",
+    "Payment Required": "Vyžaduje sa platba",
+    "Server Error": "Chyba servera",
+    "Service Unavailable": "Služba je dočasne nedostupná",
+    "The given data was invalid.": "Zadané údaje nie sú platné.",
+    "This action is unauthorized.": "Na túto akciu nemáte oprávnenie.",
+    "Too Many Attempts.": "Príliš veľa pokusov.",
+    "Too Many Requests": "Príliš veľa požiadaviek",
+    "Unauthenticated.": "Nie ste prihlásený.",
+    "Unauthorized": "Neautorizovaný prístup"
+}

@@ -18,30 +18,39 @@ class UsersTable
         return $table
             ->columns([
                 TextColumn::make('account')
+                    ->label(__('auth.form.account'))
                     ->searchable(),
                 TextColumn::make('email')
-                    ->label('Email address')
+                    ->label(__('auth.form.email'))
                     ->searchable(),
                 TextColumn::make('first_name')
+                    ->label(__('admin/user.profile.firstName'))
                     ->searchable(),
                 TextColumn::make('last_name')
+                    ->label(__('admin/user.profile.lastName'))
                     ->searchable(),
                 TextColumn::make('title_before')
+                    ->label(__('admin/user.profile.titleBefore'))
                     ->searchable(),
                 TextColumn::make('title_after')
+                    ->label(__('admin/user.profile.titleAfter'))
                     ->searchable(),
                 TextColumn::make('email_verified_at')
+                    ->label(__('admin/user.index.columns.email-verified-at'))
                     ->dateTime()
                     ->sortable(),
                 TextColumn::make('created_at')
+                    ->label(__('admin/user.index.columns.created-at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
+                    ->label(__('admin/user.index.columns.updated-at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('deleted_at')
+                    ->label(__('admin/user.index.columns.deleted-at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -54,9 +63,12 @@ class UsersTable
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                    ForceDeleteBulkAction::make(),
-                    RestoreBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->authorizeIndividualRecords('delete'),
+                    ForceDeleteBulkAction::make()
+                        ->authorizeIndividualRecords('forceDelete'),
+                    RestoreBulkAction::make()
+                        ->authorizeIndividualRecords('restore'),
                 ]),
             ]);
     }

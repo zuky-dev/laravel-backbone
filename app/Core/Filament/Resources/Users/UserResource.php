@@ -2,6 +2,7 @@
 
 namespace App\Core\Filament\Resources\Users;
 
+use App\Auth\Constants\AuthConstants;
 use App\Core\Enums\Admin\NavigationGroupsEnum;
 use App\Core\Filament\Resources\Users\Pages\CreateUser;
 use App\Core\Filament\Resources\Users\Pages\EditUser;
@@ -27,6 +28,13 @@ class UserResource extends Resource
     protected static ?string $recordTitleAttribute = 'email';
 
     protected static string | UnitEnum | null $navigationGroup = NavigationGroupsEnum::ADMIN;
+
+    protected static bool $hasTitleCaseModelLabel = false;
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can(AuthConstants::CAN_ADMIN) ?? false;
+    }
 
     public static function form(Schema $schema): Schema
     {
@@ -65,5 +73,15 @@ class UserResource extends Resource
     public static function getNavigationLabel(): string
     {
         return __('navigation.admin.dropdown.users');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('admin/user.show.title');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('admin/user.index.title');
     }
 }

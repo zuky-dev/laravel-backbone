@@ -10,6 +10,7 @@ use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\HtmlString;
+use Livewire\Attributes\Locked;
 
 class ActivityLogGlance extends TableWidget
 {
@@ -17,12 +18,16 @@ class ActivityLogGlance extends TableWidget
 
     protected int | string | array $columnSpan = 'full';
 
+    #[Locked]
     public ?string $modelClass = null;
 
+    #[Locked]
     public ?string $modelId = null;
 
+    #[Locked]
     public ?string $logName = null;
 
+    #[Locked]
     public ?string $logEvent = null;
 
     public function table(Table $table): Table

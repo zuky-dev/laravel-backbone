@@ -4,6 +4,7 @@ namespace App\Core\Providers\Filament;
 
 use App\Core\Http\Middleware\Telescope\TelescopeUserTrack;
 use App\Core\Initializers\ModuleInitializer;
+use App\Auth\Filament\Pages\Register;
 use App\Core\Filament\Pages\EditProfile;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -38,6 +39,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->registration(config('auth.operation.register') ? Register::class : null)
             ->colors([
                 'primary' => Color::Amber,
             ])

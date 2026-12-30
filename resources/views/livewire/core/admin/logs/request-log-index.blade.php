@@ -1,9 +1,0 @@
-<div>
-    <x-dashboard.cards.datatable
-        :items="$models"
-        :columns="$columns"
-        :search="true"
-        :filters="$filters"
-        :title="__('admin/logs.access-logs.index.title')"
-    />
-</div>

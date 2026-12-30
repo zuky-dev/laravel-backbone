@@ -2,6 +2,7 @@
 
 namespace App\Core\Filament\Resources\ExceptionLogs;
 
+use App\Auth\Constants\AuthConstants;
 use App\Core\Enums\Admin\NavigationGroupsEnum;
 use App\Core\Filament\Resources\ExceptionLogs\Pages\CreateExceptionLog;
 use App\Core\Filament\Resources\ExceptionLogs\Pages\EditExceptionLog;
@@ -29,6 +30,11 @@ class ExceptionLogResource extends Resource
     protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $recordTitleAttribute = 'uuid';
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can(AuthConstants::CAN_LOGWATCH) ?? false;
+    }
 
     public static function infolist(Schema $schema): Schema
     {

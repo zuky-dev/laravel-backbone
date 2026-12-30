@@ -2,6 +2,7 @@
 
 namespace App\Core\Filament\Resources\ActivityLogs;
 
+use App\Auth\Constants\AuthConstants;
 use App\Core\Enums\Admin\NavigationGroupsEnum;
 use App\Core\Filament\Resources\ActivityLogs\Pages\ListActivityLogs;
 use App\Core\Filament\Resources\ActivityLogs\Tables\ActivityLogsTable;
@@ -23,6 +24,11 @@ class ActivityLogResource extends Resource
     protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $recordTitleAttribute = 'id';
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can(AuthConstants::CAN_LOGWATCH) ?? false;
+    }
 
     public static function table(Table $table): Table
     {

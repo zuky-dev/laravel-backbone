@@ -7,9 +7,11 @@ namespace App\Core\Models;
 use App\Auth\Models\AbstractAuthenticatable;
 use App\Core\Constants\Database\DbConstants;
 use Attribute;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class User extends AbstractAuthenticatable
+class User extends AbstractAuthenticatable implements FilamentUser
 {
     use SoftDeletes;
 
@@ -59,6 +61,14 @@ class User extends AbstractAuthenticatable
             'password',
             'remember_token',
         ];
+    }
+
+    /**
+     * Every user may enter the panel (home and profile), the rest is guarded by `canAccess()` of each resource and page
+     */
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return true;
     }
 
     public function getDisplayNameAttribute(): string

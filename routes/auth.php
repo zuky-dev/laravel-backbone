@@ -1,6 +1,6 @@
 <?php
 
-use App\Auth\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('login', [AuthController::class, 'login'])->name('login');
+// Guests are sent to the route named "login", the login form itself belongs to Filament
+Route::get('login', fn() => to_route('filament.admin.auth.login'))->name('login');

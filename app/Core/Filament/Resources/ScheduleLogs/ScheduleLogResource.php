@@ -2,6 +2,7 @@
 
 namespace App\Core\Filament\Resources\ScheduleLogs;
 
+use App\Auth\Constants\AuthConstants;
 use App\Core\Enums\Admin\NavigationGroupsEnum;
 use App\Core\Filament\Resources\ScheduleLogs\Pages\ListScheduleLogs;
 use App\Core\Filament\Resources\ScheduleLogs\Tables\ScheduleLogsTable;
@@ -23,6 +24,11 @@ class ScheduleLogResource extends Resource
     protected static bool $hasTitleCaseModelLabel = false;
 
     protected static ?string $recordTitleAttribute = 'uuid';
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()?->can(AuthConstants::CAN_LOGWATCH) ?? false;
+    }
 
     public static function table(Table $table): Table
     {
