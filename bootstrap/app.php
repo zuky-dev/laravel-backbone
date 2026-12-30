@@ -83,5 +83,9 @@ $appBuilder = Application::configure(basePath: dirname(__DIR__))
 $moduleRegistrar = new AppModuleRegistrar();
 
 return $appBuilder
-    ->withCommands($moduleRegistrar->getPaths('Console/Commands'))
+    ->withCommands([
+        ...$moduleRegistrar->getPaths('Console/Commands'),
+        // Filament make commands with a required --module option (override Filament's own)
+        __DIR__ . '/../app/Core/Filament/Commands',
+    ])
     ->create();

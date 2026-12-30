@@ -79,6 +79,22 @@ class ModuleInitializer
     /**
      * @return string[]
      */
+    public static function getModuleNames(): array
+    {
+        $modulesPath = app_path();
+
+        if (!is_dir($modulesPath)) {
+            return [];
+        }
+
+        $directories = glob($modulesPath . '/*', GLOB_ONLYDIR);
+
+        return array_map(fn($dir) => basename($dir), $directories);
+    }
+
+    /**
+     * @return string[]
+     */
     private function getModuleNamespaces(): array
     {
         $modulesPath = app_path();

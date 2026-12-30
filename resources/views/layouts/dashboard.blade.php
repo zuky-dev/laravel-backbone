@@ -54,6 +54,14 @@
         @include('layouts.dashboard.partials.pageloader')
         @livewire(\App\Core\Livewire\Admin\Dashboard\ModalContainer::class)
     </div>
+    @php
+        // \Log::info('info');
+        // \Log::debug('debug');
+        // \Log::warning('warning');
+        // \Log::alert('alert');
+        // \Log::error('error');
+        // \Log::critical('critical');
+    @endphp
     @livewireScriptConfig
     @stack('alpine')
 </body>

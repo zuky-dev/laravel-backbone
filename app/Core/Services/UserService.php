@@ -7,6 +7,7 @@ use Hash;
 use App\Core\Models\User;
 use Illuminate\Support\Collection;
 use Cjmellor\BrowserSessions\Facades\BrowserSessions;
+use Illuminate\Support\Facades\DB;
 
 class UserService extends BaseService
 {

@@ -10,6 +10,9 @@ return [
                 'value' => 'Hodnota',
             ]
         ],
+        'show' => [
+            'title' => 'Nastavenie',
+        ],
         'edit' => [
             'code' => 'Identifikátor',
             'name' => 'Názov',

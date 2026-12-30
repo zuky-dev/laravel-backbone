@@ -12,6 +12,8 @@ return [
             ],
             'filter' => [
                 'thrown-between' => 'Vytvorené medzi',
+                'created-from' => 'Vytvorené od',
+                'created-until' => 'Vytvorené do',
             ]
         ],
         'show' => [
@@ -21,7 +23,9 @@ return [
                 'title' => 'Snippet'
             ],
             'trace' => [
-                'title' => 'Trasa'
+                'title' => 'Trasa',
+                'file' => 'Súbor',
+                'line' => 'Riadok',
             ],
             'info' => [
                 'title' => 'Informácie',
@@ -56,16 +60,20 @@ return [
             ],
             'filter' => [
                 'created-between' => 'Vytvorené medzi',
+                'created-from' => 'Vytvorené od',
+                'created-until' => 'Vytvorené do',
                 'severity' => [
                     'title' => 'Dôležitosť',
-                    'debug' => 'Debug',
-                    'info' => 'Info',
-                    'notice' => 'Notice',
-                    'warning' => 'Warning',
-                    'error' => 'Error',
-                    'critical' => 'Critical',
-                    'alert' => 'Alert',
-                    'emergency' => 'Emergency'
+                    'values' => [
+                        'debug' => 'Debug',
+                        'info' => 'Info',
+                        'notice' => 'Notice',
+                        'warning' => 'Warning',
+                        'error' => 'Error',
+                        'critical' => 'Critical',
+                        'alert' => 'Alert',
+                        'emergency' => 'Emergency'
+                    ]
                 ]
             ]
         ],
@@ -108,6 +116,8 @@ return [
             ],
             'filter' => [
                 'created-between' => 'Zaznamenané medzi',
+                'created-from' => 'Vytvorené od',
+                'created-until' => 'Vytvorené do',
             ]
         ],
         'show' => [
@@ -145,6 +155,8 @@ return [
             ],
             'filter' => [
                 'created-between' => 'Vytvorené medzi',
+                'created-from' => 'Vytvorené od',
+                'created-until' => 'Vytvorené do',
             ]
         ],
     ],
@@ -163,12 +175,21 @@ return [
             ],
             'filter' => [
                 'created-between' => 'Vytvorené medzi',
+                'created-from' => 'Vytvorené od',
+                'created-until' => 'Vytvorené do',
                 'log-name' => 'Typ',
                 'event' => 'Akcia',
                 'subject-type' => 'Typ modelu',
                 'subject-id' => 'Id modelu',
                 'causer-id' => 'Osoba',
             ]
+        ],
+        'changes' => [
+            'count' => '{1} :count zmena|[2,4] :count zmeny|[5,*] :count zmien',
+            'attribute' => 'Pole',
+            'old' => 'Pôvodná hodnota',
+            'new' => 'Nová hodnota',
+            'close' => 'Zavrieť',
         ],
         'glance' => [
             'title' => 'Aktivita'

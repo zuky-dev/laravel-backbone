@@ -61,7 +61,7 @@ class InfoLog extends AbstractTelescopeEntry
         return $query;
     }
 
-    public function scopeFilterSeverity(Builder $query, string $clause, string|array|null $value): Builder
+    public function scopeFilterSeverity(Builder $query, string|array|null $value): Builder
     {
         if (is_null($value)) {
             return $query;

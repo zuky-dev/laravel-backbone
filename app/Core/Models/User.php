@@ -6,6 +6,7 @@ namespace App\Core\Models;
 
 use App\Auth\Models\AbstractAuthenticatable;
 use App\Core\Constants\Database\DbConstants;
+use Attribute;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class User extends AbstractAuthenticatable
@@ -75,5 +76,10 @@ class User extends AbstractAuthenticatable
         }
 
         return $this->account;
+    }
+
+    public function getNameAttribute(): string
+    {
+        return $this->getDisplayNameAttribute();
     }
 }

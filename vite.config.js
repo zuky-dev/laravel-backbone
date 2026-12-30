@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
     plugins: [
@@ -10,9 +11,13 @@ export default defineConfig({
 
                 'resources/sass/dashboard/app.scss',
                 'resources/js/dashboard/app.js',
+
+                // Filament admin panel theme (Tailwind)
+                'resources/css/filament/admin/theme.css',
             ],
             refresh: true,
         }),
+        tailwindcss(),
     ],
     css: {
         preprocessorOptions: {
@@ -31,7 +36,11 @@ export default defineConfig({
         strictPort: true,
         hmr: { host: 'localhost' },
         watch: {
+            // zmeny z Windows bind mountu neprídu cez inotify, preto polling;
+            // predvolených 100 ms zahltí Node I/O (prestavba témy ~150 s), 1 s stačí
             usePolling: true,
+            interval: 1000,
+            binaryInterval: 3000,
             ignored: ['**/vendor/**', '**/storage/**'],
         },
     },

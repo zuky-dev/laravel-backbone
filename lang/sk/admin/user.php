@@ -3,6 +3,7 @@
 return [
     'unknown' => 'Neznámy používateľ',
     'profile' => [
+        'fullName' => 'Celé meno',
         'titleBefore' => 'Titul pred',
         'titleAfter' => 'Titul za',
         'firstName' => 'Meno',
@@ -12,7 +13,13 @@ return [
             'form' => [
                 'show' => 'Odhlásiť sa z relácií',
                 'confirm' => 'Odhlásiť'
-            ]
+            ],
+            'columns' => [
+                'device' => 'Zariadenie',
+                'ip' => 'IP adresa',
+                'last-active' => 'Posledná aktivita',
+                'current' => 'Toto zariadenie',
+            ],
         ],
         'passwords' => [
             'title' => 'Zmena hesla',

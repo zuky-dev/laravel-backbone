@@ -1,0 +1,47 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+/* Modular structure: classes in app/{Module}/Filament, views in resources/views/{module}/filament */
+@source '../../../../app/*/Filament/**/*';
+@source '../../../../resources/views/*/filament/**/*';
+
+/* Riadok chyby v náhľade kódu výnimky (Phiki LineDecoration).
+   Musí byť v @layer components: Filament tam má pre dark mode `.phiki span`
+   s !important a pri !important vrstva prebije CSS mimo vrstvy. */
+@layer components {
+    .fi-in-code .phiki .line.fi-exception-line {
+        display: block;
+        margin-inline: -1rem;
+        padding-inline: 1rem;
+        background-color: color-mix(in oklab, var(--danger-500) 15%, transparent) !important;
+    }
+
+    .fi-in-code .phiki .line.fi-exception-line span {
+        background-color: transparent !important;
+    }
+
+    .fi-in-code .phiki .line.fi-exception-line .line-number {
+        color: var(--danger-600) !important;
+    }
+}
+
+/* Profil: prihlásenia majú výšku podľa sekcie Môj profil, posúva sa len zoznam */
+@layer components {
+    @media (width >=80rem) {
+        .fi-profile-sessions {
+            height: 100%;
+            contain: size;
+        }
+
+        .fi-profile-sessions .fi-section {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .fi-profile-sessions .fi-section-content-ctn {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+        }
+    }
+}
