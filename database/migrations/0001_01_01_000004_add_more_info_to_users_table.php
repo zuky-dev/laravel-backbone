@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('last_name')->nullable()->after('first_name');
             $table->string('title_before')->nullable()->after('last_name');
             $table->string('title_after')->nullable()->after('title_before');
+            $table->json('user_settings')->nullable()->after('email');
             $table->dropColumn('name');
         });
     }
@@ -33,6 +34,7 @@ return new class extends Migration
             $table->dropColumn('last_name');
             $table->dropColumn('title_before');
             $table->dropColumn('title_after');
+            $table->dropColumn('user_settings');
         });
     }
 };

@@ -40,14 +40,14 @@ class InfoLogInfolist
                                     fn(InfoLog $record): string => $record->colorClass
                                 )
                                 ->formatStateUsing(
-                                    fn(string $state): string => __('admin/logs.info-logs.index.filter.severity.values.' . $state)
+                                    fn(string $state): string => __('logs.severities.' . $state)
                                 ),
                         ]),
                     ]),
                 Tabs::make('Tabs')
                     ->columnSpanFull()
                     ->tabs([
-                        Tab::make(__('admin/logs.info-logs.show.info.title'))
+                        Tab::make(__('logs.sections.info'))
                             ->icon(Heroicon::InformationCircle)
                             ->schema([
                                 Section::make()
@@ -56,20 +56,20 @@ class InfoLogInfolist
                                     ->inlineLabel()
                                     ->schema([
                                         TextEntry::make('createdAt')
-                                            ->label(__('admin/logs.info-logs.show.info.time'))
+                                            ->label(__('fields.time'))
                                             ->dateTime(),
                                         TextEntry::make('projectGitString')
-                                            ->label(__('admin/logs.info-logs.show.info.git'))
+                                            ->label(__('fields.git'))
                                             ->fontFamily(FontFamily::Mono),
                                         TextEntry::make('projectEnviroment.env')
-                                            ->label(__('admin/logs.info-logs.show.info.env'))
+                                            ->label(__('fields.environment'))
                                             ->badge(),
                                         IconEntry::make('projectEnviroment.debug')
-                                            ->label(__('admin/logs.info-logs.show.info.debug'))
+                                            ->label(__('fields.debug'))
                                             ->boolean(),
                                     ]),
                             ]),
-                        Tab::make(__('admin/logs.info-logs.show.request.title'))
+                        Tab::make(__('logs.sections.request'))
                             ->icon(Heroicon::TableCells)
                             ->visible(
                                 fn(InfoLog $record): bool =>
@@ -82,12 +82,12 @@ class InfoLogInfolist
                                     ->inlineLabel()
                                     ->schema([
                                         TextEntry::make('requestLog.method')
-                                            ->label(__('admin/logs.info-logs.show.request.method'))
+                                            ->label(__('fields.method'))
                                             ->badge(),
                                         TextEntry::make('requestLog.uri')
-                                            ->label(__('admin/logs.info-logs.show.request.uri')),
+                                            ->label(__('fields.uri')),
                                         Section::make()
-                                            ->description(__('admin/logs.info-logs.show.request.user.title'))
+                                            ->description(__('fields.user'))
                                             ->contained(false)
                                             ->divided()
                                             ->aside()
@@ -99,24 +99,24 @@ class InfoLogInfolist
                                             )
                                             ->schema([
                                                 TextEntry::make('auth')
-                                                    ->label(__('admin/logs.info-logs.show.request.user.model'))
+                                                    ->label(__('fields.model'))
                                                     ->formatStateUsing(
                                                         fn(InfoLog $record): string =>
                                                         $record->auth->userClass . ':' . $record->auth->user->id
                                                     ),
                                                 TextEntry::make('auth.user.name')
-                                                    ->label(__('admin/logs.info-logs.show.request.user.name')),
+                                                    ->label(__('fields.full_name')),
                                                 TextEntry::make('auth.user.email')
-                                                    ->label(__('admin/logs.info-logs.show.request.user.email')),
+                                                    ->label(__('fields.email')),
                                             ]),
-                                        Text::make(__('admin/logs.info-logs.show.request.user.not-logged'))
+                                        Text::make(__('logs.not_logged_in'))
                                             ->visible(
                                                 fn(InfoLog $record): bool =>
                                                 isset($record->auth) &&
                                                     !$record->auth->isLogged
                                             ),
                                         CodeEntry::make('requestLog.payload')
-                                            ->label(__('admin/logs.info-logs.show.request.payload'))
+                                            ->label(__('fields.payload'))
                                             ->jsonFlags(JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
                                             ->placeholder('—'),
                                     ]),

@@ -72,16 +72,16 @@ class UserResource extends Resource
 
     public static function getNavigationLabel(): string
     {
-        return __('navigation.admin.dropdown.users');
+        return __('resources.users.plural');
     }
 
     public static function getModelLabel(): string
     {
-        return __('admin/user.show.title');
+        return __('resources.users.singular');
     }
 
     public static function getPluralModelLabel(): string
     {
-        return __('admin/user.index.title');
+        return __('resources.users.plural');
     }
 }

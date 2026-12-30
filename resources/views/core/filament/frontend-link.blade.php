@@ -8,5 +8,5 @@
     :icon="\Filament\Support\Icons\Heroicon::ArrowTopRightOnSquare"
     icon-position="after"
 >
-    {{ __('navigation.admin.links.frontend') }}
+    {{ __('navigation.frontend') }}
 </x-filament::button>

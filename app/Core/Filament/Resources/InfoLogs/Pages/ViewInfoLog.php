@@ -13,14 +13,14 @@ class ViewInfoLog extends ViewRecord
 
     public function getTitle(): string | Htmlable
     {
-        return  __('admin/logs.info-logs.show.title') .  ' ' . $this->record->uuid;
+        return  __('resources.info_logs.singular') .  ' ' . $this->record->uuid;
     }
 
     protected function getHeaderActions(): array
     {
         return [
             DownloadLogAction::make()
-                ->label(__('admin/logs.info-logs.show.download'))
+                ->label(__('logs.download'))
                 ->template('core.templates.info-log-txt')
                 ->fileType('info-log'),
         ];

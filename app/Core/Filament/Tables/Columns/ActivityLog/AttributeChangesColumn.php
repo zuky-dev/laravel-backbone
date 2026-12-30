@@ -22,9 +22,9 @@ class AttributeChangesColumn extends TextColumn
         parent::setUp();
 
         $this
-            ->label(__('admin/logs.activity-logs.index.columns.changes'))
+            ->label(__('fields.changes'))
             ->state(fn(Activity $record): ?int => count($this->getChanges($record)) ?: null)
-            ->formatStateUsing(fn(int $state): string => trans_choice('admin/logs.activity-logs.changes.count', $state))
+            ->formatStateUsing(fn(int $state): string => trans_choice('activity.changes_count', $state))
             ->badge()
             ->icon(Heroicon::Eye)
             ->placeholder('—')
@@ -35,7 +35,7 @@ class AttributeChangesColumn extends TextColumn
     private function getChangesAction(): Action
     {
         return Action::make('showChanges')
-            ->modalHeading(__('admin/logs.activity-logs.index.columns.changes'))
+            ->modalHeading(__('fields.changes'))
             ->modalDescription(fn(Activity $record): string => implode(' · ', array_filter([
                 $record->causer?->displayName,
                 $record->created_at?->format('d.m.Y H:i:s'),
@@ -43,15 +43,15 @@ class AttributeChangesColumn extends TextColumn
             ->modalIcon(Heroicon::ArrowsRightLeft)
             ->modalWidth(Width::ThreeExtraLarge)
             ->modalSubmitAction(false)
-            ->modalCancelActionLabel(__('admin/logs.activity-logs.changes.close'))
+            ->modalCancelActionLabel(__('activity.close'))
             ->schema([
                 RepeatableEntry::make('changes')
                     ->hiddenLabel()
                     ->state(fn(Activity $record): array => $this->getChanges($record))
                     ->table([
-                        TableColumn::make(__('admin/logs.activity-logs.changes.attribute')),
-                        TableColumn::make(__('admin/logs.activity-logs.changes.old')),
-                        TableColumn::make(__('admin/logs.activity-logs.changes.new')),
+                        TableColumn::make(__('fields.attribute')),
+                        TableColumn::make(__('fields.old_value')),
+                        TableColumn::make(__('fields.new_value')),
                     ])
                     ->schema([
                         TextEntry::make('attribute')
@@ -79,15 +79,15 @@ class AttributeChangesColumn extends TextColumn
         $new = $record->attribute_changes['attributes'] ?? [];
 
         return array_map(fn(string $key): array => [
-            'attribute' => $this->getAttributeLabel($record->subject_type, $key),
+            'attribute' => $this->getAttributeLabel($key),
             'old' => $this->formatValue($old[$key] ?? null),
             'new' => $this->formatValue($new[$key] ?? null),
         ], array_keys($old + $new));
     }
 
-    private function getAttributeLabel(?string $subjectType, string $key): string
+    private function getAttributeLabel(string $key): string
     {
-        $translation = "admin/activity-log.models.{$subjectType}.values.{$key}";
+        $translation = "fields.{$key}";
 
         return Lang::has($translation) ? __($translation) : $key;
     }

@@ -15,27 +15,27 @@ class ScheduleLogsTable
         return $table
             ->columns([
                 TextColumn::make('command')
-                    ->label(__('admin/logs.schedule-logs.index.columns.command'))
+                    ->label(__('fields.command'))
                     ->searchable(),
                 TextColumn::make('expression')
-                    ->label(__('admin/logs.schedule-logs.index.columns.expression'))
+                    ->label(__('fields.expression'))
                     ->limit(50),
                 TextColumn::make('projectGitString')
-                    ->label(__('admin/logs.schedule-logs.index.columns.commit'))
+                    ->label(__('fields.commit'))
                     ->searchable(),
                 TextColumn::make('created_at')
                     ->since()
                     ->dateTimeTooltip()
                     ->sortable()
-                    ->label(__('admin/logs.schedule-logs.index.columns.created-at'))
+                    ->label(__('fields.executed_at'))
             ])
             ->filters([
                 Filter::make('created_at')
                     ->form([
                         DatePicker::make('created_from')
-                            ->label(__('admin/logs.schedule-logs.index.filter.created-from')),
+                            ->label(__('fields.created_from')),
                         DatePicker::make('created_until')
-                            ->label(__('admin/logs.schedule-logs.index.filter.created-until')),
+                            ->label(__('fields.created_until')),
                     ])
                     ->query(function (Builder $query, array $data): Builder {
                         return $query

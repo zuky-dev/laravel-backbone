@@ -4,6 +4,7 @@ namespace App\Core\Policies;
 
 use App\Auth\Constants\AuthConstants;
 use App\Core\Models\User;
+use Spatie\Permission\Models\Permission;
 
 /**
  * Who may open the users at all is decided by `UserResource::canAccess()`
@@ -31,7 +32,8 @@ class UserPolicy
     }
 
     /**
-     * A super admin can be managed only by another super admin, otherwise an admin could take the account over
+     * A user can be managed only by somebody with at least the same permissions, otherwise an admin could take
+     * the account of a super admin over
      */
     private function canManage(User $user, User $model): bool
     {
@@ -39,6 +41,6 @@ class UserPolicy
             return false;
         }
 
-        return !$model->can(AuthConstants::CAN_SUPERADMIN) || $user->can(AuthConstants::CAN_SUPERADMIN);
+        return $model->getAllPermissions()->every(fn(Permission $permission): bool => $user->can($permission->name));
     }
 }

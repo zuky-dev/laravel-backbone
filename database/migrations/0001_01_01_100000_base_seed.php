@@ -12,6 +12,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        Artisan::call('db:seed --class="LanguageSeeder" --force');
         Artisan::call('db:seed --class="RoleSeeder"');
         Artisan::call('db:seed --class="UserSeeder"');
     }

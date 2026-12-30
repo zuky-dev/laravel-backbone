@@ -14,7 +14,7 @@ class PropertiesColumn extends TextColumn
         parent::setUp();
 
         $this
-            ->label(__('admin/logs.activity-logs.index.columns.properties'))
+            ->label(__('fields.properties'))
             ->state(fn(Activity $record): string => class_basename($record->properties['execution']['action'] ?? '—'))
             ->tooltip(fn(Activity $record): ?string => $record->properties['execution']['action'] ?? null)
             ->icon(fn(Activity $record): Heroicon => match ($record->properties['execution']['type'] ?? null) {

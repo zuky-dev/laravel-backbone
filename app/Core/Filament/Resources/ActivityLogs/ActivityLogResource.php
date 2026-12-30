@@ -51,16 +51,16 @@ class ActivityLogResource extends Resource
 
     public static function getNavigationLabel(): string
     {
-        return __('navigation.admin.dropdown.activity-logs');
+        return __('resources.activity_logs.plural');
     }
 
     public static function getModelLabel(): string
     {
-        return __('admin/logs.activity-logs.show.title');
+        return __('resources.activity_logs.singular');
     }
 
     public static function getPluralModelLabel(): string
     {
-        return __('navigation.admin.dropdown.activity-logs');
+        return __('resources.activity_logs.plural');
     }
 }

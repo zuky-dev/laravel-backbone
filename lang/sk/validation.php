@@ -159,6 +159,7 @@ return [
 
     // Used outside Filament, which takes the name from the field label
     'attributes' => [
+        'avatar' => 'profilová fotka',
         'account' => 'účet',
         'email' => 'e-mail',
         'password' => 'heslo',

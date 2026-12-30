@@ -49,12 +49,12 @@ class ShowEnv extends Page
 
     public static function getNavigationLabel(): string
     {
-        return __('navigation.admin.dropdown.env');
+        return __('env.title');
     }
 
     public function getTitle(): string
     {
-        return __('admin/developer.env.show.title');
+        return __('env.title');
     }
 
     public function content(Schema $schema): Schema
@@ -80,13 +80,13 @@ class ShowEnv extends Page
     public function unlockAction(): Action
     {
         return Action::make('unlock')
-            ->label(__('admin/developer.env.show.unlock'))
+            ->label(__('env.unlock'))
             ->icon(Heroicon::LockOpen)
             ->modalWidth(Width::Medium)
-            ->modalSubmitActionLabel(__('admin/developer.env.show.unlock'))
+            ->modalSubmitActionLabel(__('env.unlock'))
             ->schema([
                 TextInput::make('password')
-                    ->label(__('auth.form.password'))
+                    ->label(__('fields.password'))
                     ->password()
                     ->autocomplete('current-password')
                     ->required(),
@@ -122,7 +122,7 @@ class ShowEnv extends Page
             );
 
             Notification::make()
-                ->title(__('admin/developer.env.show.unlock-notification.success'))
+                ->title(__('env.unlocked'))
                 ->success()
                 ->send();
 
@@ -133,7 +133,7 @@ class ShowEnv extends Page
 
         if ($attemptsLeft <= 0) {
             Notification::make()
-                ->title(__('admin/developer.env.show.unlock-notification.lock') . ' '
+                ->title(__('env.unlock_denied') . ' '
                     . $this->ratelimitLockEndsAt($this->getUnlockRatelimitKey())->format('d.m.Y H:i:s'))
                 ->danger()
                 ->send();
@@ -142,7 +142,7 @@ class ShowEnv extends Page
         }
 
         Notification::make()
-            ->title(__('admin/developer.env.show.unlock-notification.error') . ' ' . $attemptsLeft)
+            ->title(__('env.unlock_failed') . ' ' . $attemptsLeft)
             ->danger()
             ->send();
 
@@ -151,19 +151,19 @@ class ShowEnv extends Page
 
     private function getUnlockState(): EmptyState
     {
-        return EmptyState::make(__('admin/developer.env.show.title'))
+        return EmptyState::make(__('env.title'))
             ->icon(Heroicon::LockClosed)
             ->footer([$this->unlockAction()]);
     }
 
     private function getLockedOutState(): EmptyState
     {
-        return EmptyState::make(__('admin/developer.env.show.locked-out'))
+        return EmptyState::make(__('env.locked_out'))
             ->icon(Heroicon::NoSymbol)
             ->iconColor('danger')
             ->footer([
                 $this->getTimer(
-                    __('admin/developer.env.show.locked-out-till'),
+                    __('env.retry_at'),
                     'hh:mm:ss',
                     fn(): int => $this->ratelimitLockEndsAt($this->getUnlockRatelimitKey())->timestamp,
                 ),
@@ -175,7 +175,7 @@ class ShowEnv extends Page
         return Section::make()
             ->schema([
                 $this->getTimer(
-                    __('admin/developer.env.show.unlock-till-text'),
+                    __('env.expires_at'),
                     'mm:ss',
                     fn(): int => $this->unlockedUntil,
                 ),

@@ -63,16 +63,16 @@ class RequestLogResource extends Resource
 
     public static function getNavigationLabel(): string
     {
-        return __('navigation.admin.dropdown.request-logs');
+        return __('resources.request_logs.plural');
     }
 
     public static function getModelLabel(): string
     {
-        return __('admin/logs.access-logs.show.title');
+        return __('resources.request_logs.singular');
     }
 
     public static function getPluralModelLabel(): string
     {
-        return __('navigation.admin.dropdown.request-logs');
+        return __('resources.request_logs.plural');
     }
 }

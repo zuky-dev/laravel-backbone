@@ -51,16 +51,16 @@ class ScheduleLogResource extends Resource
 
     public static function getNavigationLabel(): string
     {
-        return __('navigation.admin.dropdown.schedule-logs');
+        return __('resources.schedule_logs.plural');
     }
 
     public static function getModelLabel(): string
     {
-        return __('admin/logs.schedule-logs.show.title');
+        return __('resources.schedule_logs.singular');
     }
 
     public static function getPluralModelLabel(): string
     {
-        return __('navigation.admin.dropdown.schedule-logs');
+        return __('resources.schedule_logs.plural');
     }
 }

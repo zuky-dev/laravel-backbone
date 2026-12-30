@@ -16,34 +16,34 @@ class RequestLogsTable
         return $table
             ->columns([
                 TextColumn::make('reference')
-                    ->label(__('admin/logs.access-logs.index.columns.uuid'))
+                    ->label(__('fields.uuid'))
                     ->searchable(),
                 TextColumn::make('reference')
-                    ->label(__('admin/logs.access-logs.index.columns.ip-address'))
+                    ->label(__('fields.ip_address'))
                     ->searchable(),
                 TextColumn::make('method')
-                    ->label(__('admin/logs.access-logs.index.columns.method')),
+                    ->label(__('fields.method')),
                 TextColumn::make('responseStatus')
-                    ->label(__('admin/logs.access-logs.index.columns.response-status')),
+                    ->label(__('fields.status')),
                 TextColumn::make('uri')
-                    ->label(__('admin/logs.access-logs.index.columns.uri'))
+                    ->label(__('fields.uri'))
                     ->limit(50)
                     ->searchable(),
                 TextColumn::make('authString')
-                    ->label(__('admin/logs.access-logs.index.columns.user')),
+                    ->label(__('fields.user')),
                 TextColumn::make('created_at')
                     ->since()
                     ->dateTimeTooltip()
                     ->sortable()
-                    ->label(__('admin/logs.access-logs.index.columns.created-at'))
+                    ->label(__('fields.created_at'))
             ])
             ->filters([
                 Filter::make('created_at')
                     ->form([
                         DatePicker::make('created_from')
-                            ->label(__('admin/logs.access-logs.index.filter.created-from')),
+                            ->label(__('fields.created_from')),
                         DatePicker::make('created_until')
-                            ->label(__('admin/logs.access-logs.index.filter.created-until')),
+                            ->label(__('fields.created_until')),
                     ])
                     ->query(function (Builder $query, array $data): Builder {
                         return $query

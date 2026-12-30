@@ -29,24 +29,18 @@ class DynamicConfigForm
                     ->inlineLabel()
                     ->schema([
                         TextEntry::make('name')
-                            ->label(__('admin/developer.dynamic-config.edit.code'))
+                            ->label(__('fields.identifier'))
                             ->copyable(),
                         self::getDefaultValueEntry($record)
-                            ->label(__('admin/developer.dynamic-config.edit.default-value'))
+                            ->label(__('fields.default_value'))
                             ->placeholder('—'),
                         TextInput::make('label')
-                            ->label(__('admin/developer.dynamic-config.edit.name'))
+                            ->label(__('fields.name'))
                             ->required()
-                            ->maxLength(255)
-                            ->validationMessages([
-                                'required' => __('admin/developer.dynamic-config.edit.rules.label.required'),
-                            ]),
+                            ->maxLength(255),
                         self::getValueField($record)
-                            ->label(__('admin/developer.dynamic-config.edit.value'))
+                            ->label(__('fields.value'))
                             ->required()
-                            ->validationMessages([
-                                'required' => __('admin/developer.dynamic-config.edit.rules.value.required'),
-                            ])
                             ->formatStateUsing(fn(DynamicConfig $record): ?string => $record->strigifiedValue)
                             ->dehydrateStateUsing(fn(mixed $state): string => (string) $state),
                     ]),
@@ -58,8 +52,8 @@ class DynamicConfigForm
         return match ($record->type) {
             DynamicConfig::TYPE_BOOLEAN => ToggleButtons::make('value')
                 ->options([
-                    '1' => __('admin/developer.dynamic-config.edit.types.boolean.true'),
-                    '0' => __('admin/developer.dynamic-config.edit.types.boolean.false'),
+                    '1' => __('dynamic_configs.enabled'),
+                    '0' => __('dynamic_configs.disabled'),
                 ])
                 ->colors(['1' => 'success', '0' => 'danger'])
                 ->inline(),

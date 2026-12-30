@@ -7,6 +7,7 @@ return [
     App\Core\Providers\ModuleServiceProvider::class,
     App\Core\Providers\RouteServiceProvider::class,
     App\Core\Providers\TelescopeServiceProvider::class,
+    App\Core\Providers\TranslationServiceProvider::class,
     App\Core\Providers\ValidatorServiceProvider::class,
     App\Core\Providers\Filament\AdminPanelProvider::class,
 ];

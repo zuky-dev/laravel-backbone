@@ -16,6 +16,8 @@ final class ActivityLogConstants
 
     public const LOG_AUDIT_SHOW_ENV_EVENT = 'show-env';
     public const LOG_AUDIT_DOWNLOAD_LOG = 'download-log';
+    public const LOG_AUDIT_USER_SWITCH_START = 'user-switch-start';
+    public const LOG_AUDIT_USER_SWITCH_STOP = 'user-switch-stop';
 
     public const IGNORE_CHANGES_DISPLAY_ON_EVENTS = [
         'deleted',

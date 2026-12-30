@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Auth\Http\Middleware\SwitchUser;
 use App\Core\Http\Middleware\Telescope\TelescopeReferenceUuid;
 use App\Core\Http\Middleware\Support\ExecutionContextMiddleware;
 use App\Core\Initializers\AppModuleRegistrar;
@@ -24,6 +25,8 @@ $appBuilder = Application::configure(basePath: dirname(__DIR__))
         $middleware->append(TelescopeReferenceUuid::class);
 
         $middleware->web(append: [
+            // Covers the website and every Livewire request, the panel has its own list
+            SwitchUser::class,
             ExecutionContextMiddleware::class,
         ]);
 

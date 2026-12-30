@@ -1,0 +1,16 @@
+{
+    "(and :count more error)": "(and :count more error)",
+    "(and :count more errors)": "(and :count more errors)",
+    "Forbidden": "Forbidden",
+    "Not Found": "Not Found",
+    "Page Expired": "Page Expired",
+    "Payment Required": "Payment Required",
+    "Server Error": "Server Error",
+    "Service Unavailable": "Service Unavailable",
+    "The given data was invalid.": "The given data was invalid.",
+    "This action is unauthorized.": "This action is unauthorized.",
+    "Too Many Attempts.": "Too Many Attempts.",
+    "Too Many Requests": "Too Many Requests",
+    "Unauthenticated.": "Unauthenticated.",
+    "Unauthorized": "Unauthorized"
+}

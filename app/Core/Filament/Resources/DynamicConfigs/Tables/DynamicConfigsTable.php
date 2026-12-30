@@ -14,13 +14,13 @@ class DynamicConfigsTable
         return $table
             ->columns([
                 TextColumn::make('name')
-                    ->label(__('admin/developer.dynamic-config.index.columns.code'))
+                    ->label(__('fields.identifier'))
                     ->searchable(),
                 TextColumn::make('label')
-                    ->label(__('admin/developer.dynamic-config.index.columns.name'))
+                    ->label(__('fields.name'))
                     ->searchable(),
                 ValueColumn::make('value')
-                    ->label(__('admin/developer.dynamic-config.index.columns.value'))
+                    ->label(__('fields.value'))
                     ->searchable(['value', 'default_value']),
             ])
             ->recordActions([

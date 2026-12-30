@@ -16,24 +16,24 @@ class ExceptionLogsTable
         return $table
             ->columns([
                 TextColumn::make('reference')
-                    ->label(__('admin/logs.exceptions.index.columns.uuid'))
+                    ->label(__('fields.uuid'))
                     ->searchable(),
                 TextColumn::make('message')
-                    ->label(__('admin/logs.exceptions.index.columns.message'))
+                    ->label(__('fields.message'))
                     ->limit(50),
                 TextColumn::make('created_at')
                     ->since()
                     ->dateTimeTooltip()
                     ->sortable()
-                    ->label(__('admin/logs.exceptions.index.columns.thrown-at'))
+                    ->label(__('fields.created_at'))
             ])
             ->filters([
                 Filter::make('created_at')
                     ->form([
                         DatePicker::make('created_from')
-                            ->label(__('admin/logs.exceptions.index.filter.created-from')),
+                            ->label(__('fields.created_from')),
                         DatePicker::make('created_until')
-                            ->label(__('admin/logs.exceptions.index.filter.created-until')),
+                            ->label(__('fields.created_until')),
                     ])
                     ->query(function (Builder $query, array $data): Builder {
                         return $query

@@ -45,3 +45,37 @@
         }
     }
 }
+
+/* Prepínač jazyka v používateľskom menu, rovnaký vzhľad ako prepínač témy */
+@layer components {
+    .fi-language-switcher {
+        @apply grid grid-flow-col auto-cols-fr gap-x-1;
+    }
+
+    .fi-language-switcher-current {
+        @apply flex items-center justify-between gap-x-2;
+
+        & > .fi-icon {
+            @apply shrink-0 text-gray-400 dark:text-gray-500;
+        }
+    }
+
+    .fi-language-switcher-btn {
+        @apply flex justify-center rounded-md p-2 text-sm font-medium outline-hidden transition duration-75;
+
+        &.fi-active {
+            @apply bg-gray-50 text-primary-600 dark:bg-white/5 dark:text-primary-400;
+        }
+
+        &:not(.fi-active) {
+            @apply cursor-pointer text-gray-500 hover:bg-gray-50 hover:text-gray-700 focus-visible:bg-gray-50 focus-visible:ring-2 focus-visible:ring-primary-600 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-200 dark:focus-visible:bg-white/5 dark:focus-visible:ring-primary-500;
+        }
+    }
+}
+
+/* Čas prepnutia na iného používateľa vedľa avatara */
+@layer components {
+    .fi-user-switch-timer {
+        @apply shrink-0 whitespace-nowrap tabular-nums;
+    }
+}

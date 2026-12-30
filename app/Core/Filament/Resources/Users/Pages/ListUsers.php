@@ -17,7 +17,7 @@ class ListUsers extends ListRecords
     {
         return [
             CreateAction::make()
-                ->label(__('admin/user.create.title')),
+                ->label(__('users.create')),
         ];
     }
 

@@ -3,6 +3,7 @@
 namespace App\Core\Filament\Resources\Users\Pages;
 
 use App\Core\Filament\Resources\Users\UserResource;
+use App\Core\Services\RoleService;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
@@ -18,7 +19,7 @@ class EditUser extends EditRecord
 
     public function getTitle(): string
     {
-        return __('admin/user.edit.title');
+        return __('users.edit');
     }
 
     protected function getHeaderActions(): array
@@ -30,6 +31,18 @@ class EditUser extends EditRecord
         ];
     }
 
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        // Roles that cannot be given by the signed in user are not offered, `RoleService` keeps them
+        $data['roles'] = app(RoleService::class)->getAssignableRoles(auth()->user())
+            ->pluck('name')
+            ->intersect($this->getRecord()->getRoleNames())
+            ->values()
+            ->all();
+
+        return $data;
+    }
+
     protected function handleRecordUpdate(Model $record, #[SensitiveParameter] array $data): Model
     {
         // `password` is not fillable on the User model, the cast hashes it
@@ -37,7 +50,12 @@ class EditUser extends EditRecord
             $record->setAttribute('password', $data['password']);
         }
 
-        return parent::handleRecordUpdate($record, Arr::except($data, 'password'));
+        // Not sent for your own account
+        if (isset($data['roles'])) {
+            app(RoleService::class)->syncUserRoles($record, $data['roles'], auth()->user());
+        }
+
+        return parent::handleRecordUpdate($record, Arr::except($data, ['password', 'roles']));
     }
 
     protected function afterSave(): void

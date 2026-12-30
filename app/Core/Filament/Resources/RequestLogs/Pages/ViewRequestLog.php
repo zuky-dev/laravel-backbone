@@ -13,14 +13,14 @@ class ViewRequestLog extends ViewRecord
 
     public function getTitle(): string | Htmlable
     {
-        return  __('admin/logs.access-logs.show.title') .  ' ' . $this->record->uuid;
+        return  __('resources.request_logs.singular') .  ' ' . $this->record->uuid;
     }
 
     protected function getHeaderActions(): array
     {
         return [
             DownloadLogAction::make()
-                ->label(__('admin/logs.access-logs.show.download'))
+                ->label(__('logs.download'))
                 ->template('core.templates.request-log-txt')
                 ->fileType('request-log'),
         ];

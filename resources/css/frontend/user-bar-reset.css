@@ -1,0 +1,18 @@
+/* Imported before the components, so that they can override it */
+.user-bar,
+.user-bar *,
+.user-bar *::before,
+.user-bar *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+}
+
+.user-bar a {
+    text-decoration: none;
+}
+
+.user-bar svg {
+    display: block;
+}

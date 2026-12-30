@@ -63,16 +63,16 @@ class ExceptionLogResource extends Resource
 
     public static function getNavigationLabel(): string
     {
-        return __('navigation.admin.dropdown.exceptions');
+        return __('resources.exception_logs.plural');
     }
 
     public static function getModelLabel(): string
     {
-        return __('admin/logs.exceptions.show.title');
+        return __('resources.exception_logs.singular');
     }
 
     public static function getPluralModelLabel(): string
     {
-        return __('navigation.admin.dropdown.exceptions');
+        return __('resources.exception_logs.plural');
     }
 }

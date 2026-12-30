@@ -19,21 +19,12 @@ class Register extends BaseRegister
             ->components([
                 $this->getAccountFormComponent(),
                 $this->getEmailFormComponent()
-                    ->label(__('auth.form.email'))
-                    ->validationMessages([
-                        'required' => __('auth.rules.email.required'),
-                        'email' => __('auth.rules.email.email'),
-                        'unique' => __('auth.rules.email.unique'),
-                    ]),
+                    ->label(__('fields.email')),
                 $this->getPasswordFormComponent()
                     ->validationMessages([
-                        'required' => __('auth.rules.password.required'),
-                        'same' => __('auth.rules.passwordConfirm.same'),
+                        'same' => __('users.passwords_differ'),
                     ]),
-                $this->getPasswordConfirmationFormComponent()
-                    ->validationMessages([
-                        'required' => __('auth.rules.passwordConfirm.required_with'),
-                    ]),
+                $this->getPasswordConfirmationFormComponent(),
             ]);
     }
 
@@ -56,14 +47,10 @@ class Register extends BaseRegister
     private function getAccountFormComponent(): Component
     {
         return TextInput::make('account')
-            ->label(__('auth.form.account'))
+            ->label(__('fields.account'))
             ->required()
             ->maxLength(255)
             ->unique($this->getUserModel())
-            ->validationMessages([
-                'required' => __('auth.rules.account.required'),
-                'unique' => __('auth.rules.account.unique'),
-            ])
             ->autofocus();
     }
 }

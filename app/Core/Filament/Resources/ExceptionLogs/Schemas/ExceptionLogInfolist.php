@@ -50,7 +50,7 @@ class ExceptionLogInfolist
                 Tabs::make('Tabs')
                     ->columnSpanFull()
                     ->tabs([
-                        Tab::make(__('admin/logs.exceptions.show.location.title'))
+                        Tab::make(__('logs.sections.location'))
                             ->icon(Heroicon::BarsArrowDown)
                             ->schema([
                                 TextEntry::make('linePreview')
@@ -77,7 +77,7 @@ class ExceptionLogInfolist
                                     })
                                     ->extraAttributes(['class' => 'fi-in-code']),
                             ]),
-                        Tab::make(__('admin/logs.exceptions.show.trace.title'))
+                        Tab::make(__('logs.sections.trace'))
                             ->icon(Heroicon::Square3Stack3d)
                             ->schema([
                                 RepeatableEntry::make('trace')
@@ -92,10 +92,10 @@ class ExceptionLogInfolist
                                     ->table([
                                         TableColumn::make('#'),
                                         TableColumn::make(
-                                            __('admin/logs.exceptions.show.trace.file')
+                                            __('fields.file')
                                         ),
                                         TableColumn::make(
-                                            __('admin/logs.exceptions.show.trace.title')
+                                            __('fields.line')
                                         ),
                                     ])
                                     ->schema([
@@ -107,7 +107,7 @@ class ExceptionLogInfolist
                                             ->fontFamily(FontFamily::Mono),
                                     ]),
                             ]),
-                        Tab::make(__('admin/logs.exceptions.show.info.title'))
+                        Tab::make(__('logs.sections.info'))
                             ->icon(Heroicon::InformationCircle)
                             ->inlineLabel()
                             ->schema([
@@ -117,20 +117,20 @@ class ExceptionLogInfolist
                                     ->inlineLabel()
                                     ->schema([
                                         TextEntry::make('createdAt')
-                                            ->label(__('admin/logs.exceptions.show.info.time'))
+                                            ->label(__('fields.time'))
                                             ->dateTime(),
                                         TextEntry::make('projectGitString')
-                                            ->label(__('admin/logs.exceptions.show.info.git'))
+                                            ->label(__('fields.git'))
                                             ->fontFamily(FontFamily::Mono),
                                         TextEntry::make('projectEnviroment.env')
-                                            ->label(__('admin/logs.exceptions.show.info.env'))
+                                            ->label(__('fields.environment'))
                                             ->badge(),
                                         IconEntry::make('projectEnviroment.debug')
-                                            ->label(__('admin/logs.exceptions.show.info.debug'))
+                                            ->label(__('fields.debug'))
                                             ->boolean(),
                                     ]),
                             ]),
-                        Tab::make(__('admin/logs.exceptions.show.request.title'))
+                        Tab::make(__('logs.sections.request'))
                             ->icon(Heroicon::TableCells)
                             ->visible(
                                 fn(ExceptionLog $record): bool =>
@@ -143,12 +143,12 @@ class ExceptionLogInfolist
                                     ->inlineLabel()
                                     ->schema([
                                         TextEntry::make('requestLog.method')
-                                            ->label(__('admin/logs.exceptions.show.request.method'))
+                                            ->label(__('fields.method'))
                                             ->badge(),
                                         TextEntry::make('requestLog.uri')
-                                            ->label(__('admin/logs.exceptions.show.request.uri')),
+                                            ->label(__('fields.uri')),
                                         Section::make()
-                                            ->description(__('admin/logs.exceptions.show.request.user.title'))
+                                            ->description(__('fields.user'))
                                             ->contained(false)
                                             ->divided()
                                             ->aside()
@@ -160,24 +160,24 @@ class ExceptionLogInfolist
                                             )
                                             ->schema([
                                                 TextEntry::make('auth')
-                                                    ->label(__('admin/logs.exceptions.show.request.user.model'))
+                                                    ->label(__('fields.model'))
                                                     ->formatStateUsing(
                                                         fn(ExceptionLog $record): string =>
                                                         $record->auth->userClass . ':' . $record->auth->user->id
                                                     ),
                                                 TextEntry::make('auth.user.name')
-                                                    ->label(__('admin/logs.exceptions.show.request.user.name')),
+                                                    ->label(__('fields.full_name')),
                                                 TextEntry::make('auth.user.email')
-                                                    ->label(__('admin/logs.exceptions.show.request.user.email')),
+                                                    ->label(__('fields.email')),
                                             ]),
-                                        Text::make(__('admin/logs.exceptions.show.request.user.not-logged'))
+                                        Text::make(__('logs.not_logged_in'))
                                             ->visible(
                                                 fn(ExceptionLog $record): bool =>
                                                 isset($record->auth) &&
                                                     !$record->auth->isLogged
                                             ),
                                         CodeEntry::make('requestLog.payload')
-                                            ->label(__('admin/logs.exceptions.show.request.payload'))
+                                            ->label(__('fields.payload'))
                                             ->jsonFlags(JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
                                             ->placeholder('—'),
                                     ]),

@@ -4,11 +4,13 @@ namespace App\Core\Filament\Pages;
 
 use App\Auth\Constants\AuthConstants;
 use App\Core\Filament\Widgets\ActivityLogGlance;
+use App\Core\Models\Role;
 use App\Core\Models\User;
 use App\Core\Services\UserService;
 use Filament\Actions\Action;
 use Filament\Auth\Pages\EditProfile as BaseEditProfile;
 use Filament\Facades\Filament;
+use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\RepeatableEntry;
@@ -21,6 +23,8 @@ use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use SensitiveParameter;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\FusedGroup;
@@ -36,9 +40,9 @@ class EditProfile extends BaseEditProfile
         /** @var User $user */
         $user = $this->getUser();
 
-        $roles = $user->getRoleNames()
-            ->reject(AuthConstants::ROLE_USER)
-            ->map(fn(string $role): string => __('auth.roles.' . $role));
+        $roles = $user->roles
+            ->reject(fn(Role $role): bool => $role->name === AuthConstants::ROLE_USER)
+            ->map(fn(Role $role): string => $role->label);
 
         return collect([$user->displayName, ...$roles])->implode(' · ');
     }
@@ -48,54 +52,46 @@ class EditProfile extends BaseEditProfile
         return $schema
             ->inlineLabel(false)
             ->components([
-                Section::make(__('admin/user.profile.title'))
+                Section::make(__('profile.title'))
                     ->footerActions($this->getFormActions())
                     ->schema([
                         Group::make([
+                            $this->getAvatarInput(),
                             FusedGroup::make([
-                                $this->getNameInput('title_before', 'titleBefore')->columnSpan(['sm' => 2]),
-                                $this->getNameInput('first_name', 'firstName')->columnSpan(['sm' => 4]),
-                                $this->getNameInput('last_name', 'lastName')->columnSpan(['sm' => 4]),
-                                $this->getNameInput('title_after', 'titleAfter')->columnSpan(['sm' => 2]),
+                                $this->getNameInput('title_before')->columnSpan(['sm' => 2]),
+                                $this->getNameInput('first_name')->columnSpan(['sm' => 4]),
+                                $this->getNameInput('last_name')->columnSpan(['sm' => 4]),
+                                $this->getNameInput('title_after')->columnSpan(['sm' => 2]),
                             ])
-                                ->label(__('admin/user.profile.fullName'))
+                                ->label(__('fields.full_name'))
                                 ->columns(['sm' => 12]),
                             $this->getEmailFormComponent()
-                                ->label(__('auth.form.email'))
-                                ->validationMessages([
-                                    'required' => __('auth.rules.email.required'),
-                                    'email' => __('auth.rules.email.email'),
-                                    'unique' => __('auth.rules.email.unique'),
-                                ]),
+                                ->label(__('fields.email')),
                             $this->getCurrentPasswordInput('emailPassword')
-                                ->label(__('auth.form.password'))
-                                ->belowContent(__('admin/user.profile.alerts.emailPassword'))
+                                ->label(__('fields.password'))
+                                ->belowContent(__('profile.email_password_hint'))
                                 ->required()
                                 ->visible(fn(Get $get): bool => $get('email') !== $this->getUser()->getAttributeValue('email')),
                         ])
                             ->columnSpanFull(),
-                        Section::make(__('admin/user.profile.passwords.title'))
+                        Section::make(__('profile.change_password'))
                             ->secondary()
                             ->compact()
                             ->collapsed()
                             ->schema([
                                 $this->getCurrentPasswordInput('currentPassword')
-                                    ->label(__('admin/user.profile.passwords.form.old'))
+                                    ->label(__('fields.current_password'))
                                     ->required(fn(Get $get): bool => filled($get('password'))),
                                 $this->getPasswordFormComponent()
-                                    ->label(__('admin/user.profile.passwords.form.new'))
+                                    ->label(__('fields.new_password'))
                                     ->required(fn(Get $get): bool => filled($get('passwordConfirmation')))
                                     ->validationMessages([
-                                        'required' => __('auth.rules.password.required'),
-                                        'same' => __('auth.rules.passwordConfirm.same'),
+                                        'same' => __('users.passwords_differ'),
                                     ]),
                                 $this->getPasswordConfirmationFormComponent()
-                                    ->label(__('admin/user.profile.passwords.form.newConfirm'))
+                                    ->label(__('fields.new_password_confirmation'))
                                     ->visible()
-                                    ->required(fn(Get $get): bool => filled($get('password')))
-                                    ->validationMessages([
-                                        'required' => __('auth.rules.passwordConfirm.required_with'),
-                                    ]),
+                                    ->required(fn(Get $get): bool => filled($get('password'))),
                             ])
                             ->columnSpanFull(),
                     ]),
@@ -141,13 +137,37 @@ class EditProfile extends BaseEditProfile
 
     protected function getSavedNotificationTitle(): ?string
     {
-        return __('admin/user.profile.alerts.update');
+        return __('profile.updated');
     }
 
     protected function afterSave(): void
     {
         $this->data['currentPassword'] = null;
         $this->data['emailPassword'] = null;
+
+        // The picture and the name in the user menu
+        $this->dispatch('refresh-topbar');
+    }
+
+    private function getAvatarInput(): SpatieMediaLibraryFileUpload
+    {
+        return SpatieMediaLibraryFileUpload::make('avatar')
+            ->label(__('fields.avatar'))
+            ->hiddenLabel()
+            ->alignCenter()
+            ->collection(User::MEDIA_AVATAR)
+            ->disk('public')
+            ->visibility('public')
+            ->avatar()
+            ->imageEditor()
+            ->circleCropper()
+            ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+            ->maxSize(5 * 1024)
+            // The extension comes from the content, the name of the uploaded file is not trusted
+            ->getUploadedFileNameForStorageUsing(
+                fn(TemporaryUploadedFile $file): string => Str::ulid() . '.' . $file->guessExtension()
+            )
+            ->belowContent(Schema::center(__('profile.avatar_hint')));
     }
 
     private function getCurrentPasswordInput(string $name): TextInput
@@ -159,21 +179,20 @@ class EditProfile extends BaseEditProfile
             ->rule('bail')
             ->string()
             ->currentPassword(guard: Filament::getAuthGuard())
-            ->dehydrated(false)
-            ->validationMessages($this->getCurrentPasswordMessages());
+            ->dehydrated(false);
     }
 
-    private function getNameInput(string $name, string $translationKey): TextInput
+    private function getNameInput(string $name): TextInput
     {
         return TextInput::make($name)
-            ->label(__('admin/user.profile.' . $translationKey))
-            ->placeholder(__('admin/user.profile.' . $translationKey))
+            ->label(__('fields.' . $name))
+            ->placeholder(__('fields.' . $name))
             ->maxLength(255);
     }
 
     private function getSessionsSection(): Component
     {
-        return Section::make(__('admin/user.profile.sessions.title'))
+        return Section::make(__('profile.sessions.title'))
             ->key('sessions')
             ->extraAttributes(['class' => 'fi-profile-sessions'])
             ->headerActions([$this->getLogoutSessionsAction()])
@@ -196,7 +215,7 @@ class EditProfile extends BaseEditProfile
                             ->columnSpan(['default' => 2]),
                         TextEntry::make('is_current_device')
                             ->hiddenLabel()
-                            ->formatStateUsing(fn(): string => __('admin/user.profile.sessions.columns.current'))
+                            ->formatStateUsing(fn(): string => __('profile.sessions.current'))
                             ->badge()
                             ->color('success')
                             ->alignEnd()
@@ -212,19 +231,18 @@ class EditProfile extends BaseEditProfile
     private function getLogoutSessionsAction(): Action
     {
         return Action::make('logoutSessions')
-            ->label(__('admin/user.profile.sessions.form.show'))
+            ->label(__('profile.sessions.logout'))
             ->color('danger')
             ->rateLimit(5)
             ->modalWidth(Width::Medium)
-            ->modalSubmitActionLabel(__('admin/user.profile.sessions.form.confirm'))
+            ->modalSubmitActionLabel(__('profile.sessions.logout_confirm'))
             ->schema([
                 TextInput::make('password')
-                    ->label(__('auth.form.password'))
+                    ->label(__('fields.password'))
                     ->password()
                     ->autocomplete('current-password')
                     ->required()
-                    ->currentPassword(guard: Filament::getAuthGuard())
-                    ->validationMessages($this->getCurrentPasswordMessages()),
+                    ->currentPassword(guard: Filament::getAuthGuard()),
             ])
             ->action(function (#[SensitiveParameter] array $data): void {
                 app(UserService::class)->deleteOtherSessions($data['password']);
@@ -233,20 +251,9 @@ class EditProfile extends BaseEditProfile
                 session()->put('password_hash_' . Filament::getAuthGuard(), $this->getUser()->getAuthPassword());
 
                 Notification::make()
-                    ->title(__('admin/user.profile.alerts.sessions'))
+                    ->title(__('profile.sessions.logged_out'))
                     ->success()
                     ->send();
             });
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    private function getCurrentPasswordMessages(): array
-    {
-        return [
-            'required' => __('auth.rules.password.required'),
-            'current_password' => __('auth.rules.password.match_current_password'),
-        ];
     }
 }

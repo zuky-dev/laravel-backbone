@@ -61,16 +61,16 @@ class DynamicConfigResource extends Resource
 
     public static function getNavigationLabel(): string
     {
-        return __('navigation.admin.dropdown.dynamic-config');
+        return __('resources.dynamic_configs.plural');
     }
 
     public static function getModelLabel(): string
     {
-        return __('admin/developer.dynamic-config.show.title');
+        return __('resources.dynamic_configs.singular');
     }
 
     public static function getPluralModelLabel(): string
     {
-        return __('navigation.admin.dropdown.dynamic-config');
+        return __('resources.dynamic_configs.plural');
     }
 }

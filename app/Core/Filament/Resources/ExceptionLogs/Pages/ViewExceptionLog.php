@@ -13,14 +13,14 @@ class ViewExceptionLog extends ViewRecord
 
     public function getTitle(): string | Htmlable
     {
-        return  __('admin/logs.exceptions.show.title') .  ' ' . $this->record->uuid;
+        return  __('resources.exception_logs.singular') .  ' ' . $this->record->uuid;
     }
 
     protected function getHeaderActions(): array
     {
         return [
             DownloadLogAction::make()
-                ->label(__('admin/logs.exceptions.show.download'))
+                ->label(__('logs.download'))
                 ->template('core.templates.exception-log-txt')
                 ->fileType('exception'),
         ];

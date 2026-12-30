@@ -60,16 +60,16 @@ class InfoLogResource extends Resource
 
     public static function getNavigationLabel(): string
     {
-        return __('navigation.admin.dropdown.info-logs');
+        return __('resources.info_logs.plural');
     }
 
     public static function getModelLabel(): string
     {
-        return __('admin/logs.info-logs.show.title');
+        return __('resources.info_logs.singular');
     }
 
     public static function getPluralModelLabel(): string
     {
-        return __('navigation.admin.dropdown.info-logs');
+        return __('resources.info_logs.plural');
     }
 }

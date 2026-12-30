@@ -9,6 +9,9 @@ export default defineConfig({
                 'resources/sass/frontend/app.scss',
                 'resources/js/frontend/app.js',
 
+                // Bar of the signed in user on the website, in the style of Filament
+                'resources/css/frontend/user-bar.css',
+
                 // Filament admin panel theme (Tailwind)
                 'resources/css/filament/admin/theme.css',
             ],

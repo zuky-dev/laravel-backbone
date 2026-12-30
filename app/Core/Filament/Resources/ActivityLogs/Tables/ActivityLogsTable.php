@@ -21,26 +21,29 @@ class ActivityLogsTable
         return $table
             ->columns([
                 TextColumn::make('id')
-                    ->label(__('datatable/columns.id')),
+                    ->label(__('fields.id')),
                 TextColumn::make('log_name')
-                    ->label(__('admin/logs.activity-logs.index.columns.log-name'))
+                    ->label(__('fields.type'))
                     ->formatStateUsing(
-                        fn(string $state): string => __('admin/activity-log.values.log_name.' . $state)
+                        fn(string $state): string => __('activity.log_names.' . $state)
                     )
                     ->badge(),
                 TextColumn::make('event')
-                    ->label(__('admin/logs.activity-logs.index.columns.event'))
+                    ->label(__('fields.event'))
                     ->formatStateUsing(
-                        fn(string $state): string => __('admin/activity-log.values.event.' . $state)
+                        fn(string $state): string => __('activity.events.' . $state)
                     )
                     ->badge(),
                 TextColumn::make('causer_id')
-                    ->label(__('admin/logs.activity-logs.index.columns.causer'))
+                    ->label(__('fields.causer'))
                     ->formatStateUsing(
                         fn(Activity $record): string => $record->causer->name
-                    ),
+                    )
+                    ->description(fn(Activity $record): ?string => ($id = $record->properties['switched_to_user_id'] ?? null)
+                        ? __('user_switch.log', ['id' => $id])
+                        : null),
                 TextColumn::make('subject_id')
-                    ->label(__('admin/logs.activity-logs.index.columns.subject'))
+                    ->label(__('fields.subject'))
                     ->formatStateUsing(
                         fn(string $state, Activity $record): string => $record->subject_type . ':' . $state
                     ),
@@ -50,15 +53,15 @@ class ActivityLogsTable
                     ->since()
                     ->dateTimeTooltip()
                     ->sortable()
-                    ->label(__('admin/logs.info-logs.index.columns.created-at'))
+                    ->label(__('fields.created_at'))
             ])
             ->filters([
                 Filter::make('created_at')
                     ->form([
                         DatePicker::make('created_from')
-                            ->label(__('admin/logs.activity-logs.index.filter.created-from')),
+                            ->label(__('fields.created_from')),
                         DatePicker::make('created_until')
-                            ->label(__('admin/logs.activity-logs.index.filter.created-until')),
+                            ->label(__('fields.created_until')),
                     ])
                     ->query(function (Builder $query, array $data): Builder {
                         return $query
@@ -72,15 +75,15 @@ class ActivityLogsTable
                             );
                     }),
                 SelectFilter::make('log-name')
-                    ->label(__('admin/logs.activity-logs.index.filter.log-name'))
-                    ->options(__('admin/activity-log.values.log_name'))
+                    ->label(__('fields.type'))
+                    ->options(__('activity.log_names'))
                     ->multiple(),
                 SelectFilter::make('event')
-                    ->label(__('admin/logs.activity-logs.index.filter.event'))
-                    ->options(__('admin/activity-log.values.event'))
+                    ->label(__('fields.event'))
+                    ->options(__('activity.events'))
                     ->multiple(),
                 SelectFilter::make('causer_id')
-                    ->label(__('admin/logs.activity-logs.index.filter.causer-id'))
+                    ->label(__('fields.causer'))
                     ->options(
                         User::withTrashed()
                             ->orderBy('last_name', 'ASC')
@@ -92,7 +95,7 @@ class ActivityLogsTable
                     )
                     ->multiple(),
                 SelectFilter::make('subject_type')
-                    ->label(__('admin/logs.activity-logs.index.filter.subject-type'))
+                    ->label(__('fields.subject_type'))
                     ->options(
                         Activity::distinct('subject_type')
                             ->orderBy('subject_type', 'ASC')
@@ -105,7 +108,7 @@ class ActivityLogsTable
                 Filter::make('subject_id')
                     ->form([
                         TextInput::make('subject_id')
-                            ->label(__('admin/logs.activity-logs.index.filter.subject-id')),
+                            ->label(__('fields.subject_id')),
                     ])
                     ->query(function (Builder $query, array $data): Builder {
                         return $query

@@ -13,9 +13,9 @@ enum NavigationGroupsEnum implements HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::ADMIN => __('navigation.admin.group.admin'),
-            self::DEVELOPER => __('navigation.admin.group.developer'),
-            self::LOG_WATCH => __('navigation.admin.group.log-watch'),
+            self::ADMIN => __('navigation.groups.admin'),
+            self::DEVELOPER => __('navigation.groups.developer'),
+            self::LOG_WATCH => __('navigation.groups.log_watch'),
         };
     }
 }

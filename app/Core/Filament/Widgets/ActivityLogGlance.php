@@ -35,7 +35,7 @@ class ActivityLogGlance extends TableWidget
         $isDefaultLog = blank($this->logName) || $this->logName === ActivityLogConstants::DEFAULT_LOG_NAME;
 
         return $table
-            ->heading(__('admin/logs.activity-logs.glance.title'))
+            ->heading(__('activity.title'))
             ->query(fn(): Builder => Activity::query()
                 ->with('causer')
                 ->when($this->modelClass, fn(Builder $query, string $class) => $query->where('subject_type', $class))
@@ -45,21 +45,21 @@ class ActivityLogGlance extends TableWidget
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('subject_id')
-                    ->label(__('admin/logs.activity-logs.index.columns.subject'))
+                    ->label(__('fields.subject'))
                     ->visible($isDefaultLog && (blank($this->modelClass) || filled($this->modelId))),
                 TextColumn::make('event')
-                    ->label(__('admin/logs.activity-logs.index.columns.description'))
+                    ->label(__('fields.description'))
                     ->formatStateUsing(fn(string $state, Activity $record): string => __(
-                        'admin/activity-log.values.description.' . $state,
+                        'activity.descriptions.' . $state,
                         [
-                            'name' => $record->causer?->displayName ?? __('admin/user.unknown'),
+                            'name' => $record->causer?->displayName ?? __('users.unknown'),
                             'id' => $record->subject_id,
                         ],
                     )),
                 AttributeChangesColumn::make('attribute_changes')
                     ->visible($isDefaultLog),
                 TextColumn::make('created_at')
-                    ->label(__('admin/logs.activity-logs.index.columns.created-at'))
+                    ->label(__('fields.created_at'))
                     ->dateTime(),
             ])
             ->paginated([5])

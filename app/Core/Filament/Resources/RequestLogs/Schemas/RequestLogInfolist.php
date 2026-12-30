@@ -46,7 +46,7 @@ class RequestLogInfolist
                 Tabs::make('Tabs')
                     ->columnSpanFull()
                     ->tabs([
-                        Tab::make(__('admin/logs.access-logs.show.info.title'))
+                        Tab::make(__('logs.sections.info'))
                             ->icon(Heroicon::InformationCircle)
                             ->schema([
                                 Section::make()
@@ -55,20 +55,20 @@ class RequestLogInfolist
                                     ->inlineLabel()
                                     ->schema([
                                         TextEntry::make('createdAt')
-                                            ->label(__('admin/logs.access-logs.show.info.time'))
+                                            ->label(__('fields.time'))
                                             ->dateTime(),
                                         TextEntry::make('projectGitString')
-                                            ->label(__('admin/logs.access-logs.show.info.git'))
+                                            ->label(__('fields.git'))
                                             ->fontFamily(FontFamily::Mono),
                                         TextEntry::make('projectEnviroment.env')
-                                            ->label(__('admin/logs.access-logs.show.info.env'))
+                                            ->label(__('fields.environment'))
                                             ->badge(),
                                         IconEntry::make('projectEnviroment.debug')
-                                            ->label(__('admin/logs.access-logs.show.info.debug'))
+                                            ->label(__('fields.debug'))
                                             ->boolean(),
                                     ]),
                             ]),
-                        Tab::make(__('admin/logs.access-logs.show.request.title'))
+                        Tab::make(__('logs.sections.request'))
                             ->icon(Heroicon::TableCells)
                             ->schema([
                                 Section::make()
@@ -77,9 +77,9 @@ class RequestLogInfolist
                                     ->inlineLabel()
                                     ->schema([
                                         TextEntry::make('ipAddress')
-                                            ->label(__('admin/logs.access-logs.show.request.ip-address')),
+                                            ->label(__('fields.ip_address')),
                                         Section::make()
-                                            ->description(__('admin/logs.access-logs.show.request.user.title'))
+                                            ->description(__('fields.user'))
                                             ->contained(false)
                                             ->divided()
                                             ->aside()
@@ -91,24 +91,24 @@ class RequestLogInfolist
                                             )
                                             ->schema([
                                                 TextEntry::make('auth')
-                                                    ->label(__('admin/logs.access-logs.show.request.user.model'))
+                                                    ->label(__('fields.model'))
                                                     ->formatStateUsing(
                                                         fn(RequestLog $record): string =>
                                                         $record->auth->userClass . ':' . $record->auth->user->id
                                                     ),
                                                 TextEntry::make('auth.user.name')
-                                                    ->label(__('admin/logs.access-logs.show.request.user.name')),
+                                                    ->label(__('fields.full_name')),
                                                 TextEntry::make('auth.user.email')
-                                                    ->label(__('admin/logs.access-logs.show.request.user.email')),
+                                                    ->label(__('fields.email')),
                                             ]),
-                                        Text::make(__('admin/logs.access-logs.show.request.user.not-logged'))
+                                        Text::make(__('logs.not_logged_in'))
                                             ->visible(
                                                 fn(RequestLog $record): bool =>
                                                 isset($record->auth) &&
                                                     !$record->auth->isLogged
                                             ),
                                         CodeEntry::make('payload')
-                                            ->label(__('admin/logs.access-logs.show.request.payload'))
+                                            ->label(__('fields.payload'))
                                             ->jsonFlags(JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
                                             ->placeholder('—'),
                                     ]),
